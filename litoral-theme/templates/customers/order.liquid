@@ -1,0 +1,12 @@
+<div class="wrap section">
+  <p><a href="{{ routes.account_url }}" class="link-arrow">← {{ 'customer.account.title' | t }}</a></p>
+  <h1 class="h2">{{ 'customer.account.order' | t }} {{ order.name }}</h1>
+  <p class="muted">{{ order.created_at | date: format: 'date' }} · {{ order.financial_status_label }} · {{ order.fulfillment_status_label }}</p>
+  <table class="table"><tbody>
+    {%- for item in order.line_items -%}<tr><td>{{ item.title | link_to: item.product.url }}</td><td>{{ item.quantity }}×</td><td>{{ item.final_line_price | money }}</td></tr>{%- endfor -%}
+    <tr><td>{{ 'cart.subtotal' | t }}</td><td></td><td>{{ order.line_items_subtotal_price | money }}</td></tr>
+    {%- for line in order.shipping_methods -%}<tr><td>{{ line.title }}</td><td></td><td>{{ line.price | money }}</td></tr>{%- endfor -%}
+    <tr><td><strong>{{ 'cart.total' | t }}</strong></td><td></td><td><strong>{{ order.total_price | money }}</strong></td></tr>
+  </tbody></table>
+  {%- if order.shipping_address -%}<h2 class="eyebrow" style="margin-top:30px">{{ 'customer.account.shipping' | t }}</h2>{{ order.shipping_address | format_address }}{%- endif -%}
+</div>

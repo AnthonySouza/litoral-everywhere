@@ -1,0 +1,9 @@
+<div class="wrap section account-form">
+  <h1 class="h2">{{ 'customer.activate.title' | t }}</h1>
+  {%- form 'activate_customer_password' -%}
+    {{ form.errors | default_errors }}
+    <label for="ActPass">{{ 'customer.login.password' | t }}</label><input type="password" name="customer[password]" id="ActPass" autocomplete="new-password">
+    <label for="ActPass2">{{ 'customer.activate.confirm' | t }}</label><input type="password" name="customer[password_confirmation]" id="ActPass2" autocomplete="new-password">
+    <button class="btn btn--block">{{ 'customer.activate.submit' | t }}</button>
+  {%- endform -%}
+</div>

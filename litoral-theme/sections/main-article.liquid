@@ -1,0 +1,9 @@
+<article class="wrap section page-content">
+  <span class="eyebrow">{{ article.published_at | date: format: 'date' }}</span>
+  <h1 class="h2">{{ article.title }}</h1>
+  {%- if article.image -%}{{ article.image | image_url: width: 1600 | image_tag: loading: 'lazy', alt: article.title, style: 'margin:30px 0' }}{%- endif -%}
+  <div class="rte">{{ article.content }}</div>
+</article>
+{% schema %}
+{ "name": "Artigo", "settings": [] }
+{% endschema %}

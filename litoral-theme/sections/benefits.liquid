@@ -1,0 +1,31 @@
+<section class="benefits">
+  <div class="wrap benefits__grid">
+    {%- for block in section.blocks -%}
+      <div class="benefit" {{ block.shopify_attributes }}>
+        {% render 'icon', name: block.settings.icon %}
+        <div><strong>{{ block.settings.title }}</strong><span>{{ block.settings.text }}</span></div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefícios",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefício",
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Ícone", "default": "truck", "options": [
+          { "value": "truck", "label": "Caminhão" }, { "value": "swap", "label": "Troca" }, { "value": "pix", "label": "Pix" },
+          { "value": "card", "label": "Cartão" }, { "value": "leaf", "label": "Folha" } ] },
+        { "type": "text", "id": "title", "label": "Título", "default": "Frete grátis" },
+        { "type": "text", "id": "text", "label": "Texto", "default": "acima de R$ 299" }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Benefícios", "blocks": [{ "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }, { "type": "benefit" }] }]
+}
+{% endschema %}

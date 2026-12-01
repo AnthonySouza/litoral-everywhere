@@ -1,0 +1,69 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Litoral Everywhere",
+    "theme_version": "1.0.0",
+    "theme_author": "Litoral",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com"
+  },
+  {
+    "name": "Cores",
+    "settings": [
+      { "type": "header", "content": "Paleta Litoral (mar, areia, mata e céu)" },
+      { "type": "color", "id": "color_off", "label": "Fundo (off-white)", "default": "#F7F3EC" },
+      { "type": "color", "id": "color_sand", "label": "Areia", "default": "#E6D5B8" },
+      { "type": "color", "id": "color_drift", "label": "Areia escura", "default": "#C9B08A" },
+      { "type": "color", "id": "color_sea", "label": "Mar profundo (botões, destaques)", "default": "#1E4D5C" },
+      { "type": "color", "id": "color_sky", "label": "Céu", "default": "#8EC3DB" },
+      { "type": "color", "id": "color_green", "label": "Verde mata", "default": "#3E5A3A" },
+      { "type": "color", "id": "color_ink", "label": "Texto", "default": "#141414" },
+      { "type": "color", "id": "color_muted", "label": "Texto secundário", "default": "#6B675F" },
+      { "type": "color", "id": "color_line", "label": "Linhas e bordas", "default": "#DED6C8" }
+    ]
+  },
+  {
+    "name": "Tipografia",
+    "settings": [
+      { "type": "font_picker", "id": "type_heading_font", "label": "Fonte dos títulos", "default": "montserrat_n7" },
+      { "type": "font_picker", "id": "type_body_font", "label": "Fonte do texto", "default": "inter_n4" },
+      { "type": "checkbox", "id": "script_font_enable", "label": "Usar fonte manuscrita (Allura) nos detalhes", "default": true },
+      { "type": "range", "id": "button_radius", "label": "Arredondamento dos botões", "min": 0, "max": 30, "step": 1, "unit": "px", "default": 2 }
+    ]
+  },
+  {
+    "name": "Preços e pagamento",
+    "settings": [
+      { "type": "checkbox", "id": "show_installments", "label": "Mostrar parcelamento", "default": true },
+      { "type": "range", "id": "installments_max", "label": "Número máximo de parcelas sem juros", "min": 2, "max": 12, "step": 1, "default": 3 },
+      { "type": "number", "id": "installments_min_value", "label": "Valor mínimo da parcela (R$)", "default": 30 },
+      { "type": "checkbox", "id": "show_pix", "label": "Mostrar preço no Pix", "default": true },
+      { "type": "range", "id": "pix_discount", "label": "Desconto no Pix", "min": 0, "max": 20, "step": 1, "unit": "%", "default": 5, "info": "Só exibe o valor. Configure o desconto real no seu app/gateway de Pix." },
+      { "type": "number", "id": "free_shipping_threshold", "label": "Frete grátis a partir de (R$)", "default": 299, "info": "Usado na barra de progresso da sacola. Configure o frete real em Configurações > Frete." }
+    ]
+  },
+  {
+    "name": "Produtos",
+    "settings": [
+      { "type": "checkbox", "id": "card_hover_image", "label": "Mostrar segunda imagem ao passar o mouse", "default": true },
+      { "type": "checkbox", "id": "card_quick_add", "label": "Mostrar compra rápida por tamanho", "default": true },
+      { "type": "range", "id": "low_stock_threshold", "label": "Marcar 'poucas unidades' com estoque até", "min": 1, "max": 10, "step": 1, "default": 3 },
+      { "type": "text", "id": "size_option_names", "label": "Nomes da opção de tamanho", "default": "Tamanho,Size", "info": "Separe por vírgulas." },
+      { "type": "text", "id": "color_option_names", "label": "Nomes da opção de cor", "default": "Cor,Color" }
+    ]
+  },
+  {
+    "name": "Redes sociais",
+    "settings": [
+      { "type": "text", "id": "social_instagram", "label": "Instagram", "placeholder": "https://instagram.com/uselitoral" },
+      { "type": "text", "id": "social_tiktok", "label": "TikTok" },
+      { "type": "text", "id": "social_whatsapp", "label": "WhatsApp (link wa.me)" }
+    ]
+  },
+  {
+    "name": "Favicon",
+    "settings": [
+      { "type": "image_picker", "id": "favicon", "label": "Imagem do favicon", "info": "32 x 32 px" }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{%- comment -%}
+  Preço com parcelamento e Pix.
+  Uso: {% render 'price', product: product %}  ou  {% render 'price', product: product, variant: variant, size: 'large' %}
+{%- endcomment -%}
+{%- liquid
+  assign target = variant | default: product.selected_or_first_available_variant
+  assign price = target.price
+  assign compare = target.compare_at_price
+  if variant == blank and product.price_varies
+    assign price = product.price_min
+  endif
+  assign max_inst = settings.installments_max | default: 3
+  assign min_cents = settings.installments_min_value | default: 30 | times: 100
+  assign inst = price | divided_by: min_cents
+  if inst > max_inst
+    assign inst = max_inst
+  endif
+  assign inst_value = price | divided_by: inst
+  assign pix_value = 100 | minus: settings.pix_discount | times: price | divided_by: 100
+  assign inst_money = inst_value | money
+  assign pix_money = pix_value | money
+-%}
+<div class="price-block{% if size == 'large' %} price-block--large{% endif %}" data-price-block>
+  <div class="price">
+    {%- if compare > price -%}<s data-compare>{{ compare | money }}</s>{%- endif -%}
+    {%- if variant == blank and product.price_varies -%}{{ 'products.product.from' | t }} {% endif -%}
+    <span data-price>{{ price | money }}</span>
+  </div>
+  {%- if settings.show_installments and inst > 1 -%}
+    <div class="installments" data-installments>{{ 'products.product.installments' | t: count: inst, value: inst_money }}</div>
+  {%- endif -%}
+  {%- if settings.show_pix and settings.pix_discount > 0 and size == 'large' -%}
+    <div class="pix" data-pix>{{ 'products.product.pix' | t: value: pix_money, discount: settings.pix_discount }}</div>
+  {%- endif -%}
+</div>

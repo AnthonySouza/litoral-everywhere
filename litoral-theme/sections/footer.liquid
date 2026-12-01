@@ -1,0 +1,73 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__top">
+      <div class="footer__brand">
+        {% render 'logo', text: section.settings.logo_text, subtext: section.settings.logo_subtext %}
+        {%- if section.settings.about != blank -%}<div class="footer__about">{{ section.settings.about }}</div>{%- endif -%}
+        <div class="socials">
+          {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" aria-label="Instagram" target="_blank" rel="noopener">{% render 'icon', name: 'instagram' %}</a>{%- endif -%}
+          {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" aria-label="TikTok" target="_blank" rel="noopener">{% render 'icon', name: 'tiktok' %}</a>{%- endif -%}
+          {%- if settings.social_whatsapp != blank -%}<a href="{{ settings.social_whatsapp }}" aria-label="WhatsApp" target="_blank" rel="noopener">{% render 'icon', name: 'whatsapp' %}</a>{%- endif -%}
+        </div>
+      </div>
+      {%- for block in section.blocks -%}
+        <div {{ block.shopify_attributes }}>
+          <h4>{{ block.settings.title }}</h4>
+          {%- case block.type -%}
+            {%- when 'menu' -%}
+              <ul>{%- for link in block.settings.menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}</a></li>{%- endfor -%}</ul>
+            {%- when 'text' -%}
+              <div class="footer__text">{{ block.settings.text }}</div>
+          {%- endcase -%}
+        </div>
+      {%- endfor -%}
+    </div>
+    {%- if section.settings.show_payments -%}
+      <ul class="payments" aria-label="{{ 'general.payment_methods' | t }}">
+        {%- if section.settings.brand_icons or shop.enabled_payment_types.size == 0 -%}
+          {% render 'payment-icons' %}
+        {%- else -%}
+          {%- for type in shop.enabled_payment_types -%}<li>{{ type | payment_type_svg_tag: class: 'pay' }}</li>{%- endfor -%}
+        {%- endif -%}
+      </ul>
+    {%- endif -%}
+    <div class="footer__legal">
+      <span>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | link_to: routes.root_url }}{% if section.settings.legal != blank %} · {{ section.settings.legal }}{% endif %}</span>
+      <span>{{ 'general.secure_checkout' | t }}</span>
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Rodapé",
+  "class": "section-footer",
+  "max_blocks": 5,
+  "settings": [
+    { "type": "text", "id": "logo_text", "label": "Logo em texto", "default": "LITORAL" },
+    { "type": "text", "id": "logo_subtext", "label": "Subtítulo do logo", "default": "EVERYWHERE" },
+    { "type": "richtext", "id": "about", "label": "Sobre a marca", "default": "<p>Roupas pra quem leva a praia no peito — na areia, na cidade, em qualquer lugar.</p>" },
+    { "type": "checkbox", "id": "show_payments", "label": "Mostrar formas de pagamento", "default": true },
+    { "type": "checkbox", "id": "brand_icons", "label": "Usar os ícones da Litoral (Visa, Mastercard, Elo, Amex, Hipercard, Pix, Boleto)", "default": true, "info": "Desmarque para usar os ícones das formas ativas no seu checkout." },
+    { "type": "text", "id": "legal", "label": "Texto legal (CNPJ, endereço)", "default": "CNPJ 00.000.000/0001-00" }
+  ],
+  "blocks": [
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Ajuda" },
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Texto",
+      "settings": [
+        { "type": "text", "id": "title", "label": "Título", "default": "Atendimento" },
+        { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>Seg a sex, 9h às 18h<br>contato@sualoja.com.br</p>" }
+      ]
+    }
+  ]
+}
+{% endschema %}

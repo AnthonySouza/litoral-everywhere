@@ -1,0 +1,54 @@
+{%- comment -%}
+  Seletor de variantes (cor em bolinhas, tamanho em botões com estoque).
+  Uso: {% render 'variant-picker', product: product, sid: section.id, size_chart: url %}
+{%- endcomment -%}
+{%- liquid
+  assign color_names = settings.color_option_names | downcase | split: ','
+  assign size_names = settings.size_option_names | downcase | split: ','
+  assign low_stock = settings.low_stock_threshold | default: 3
+  assign current = product.selected_or_first_available_variant
+-%}
+{%- unless product.has_only_default_variant -%}
+  <div class="variant-picker">
+    {%- for option in product.options_with_values -%}
+      {%- assign oname = option.name | downcase | strip -%}
+      {%- assign oindex = forloop.index0 -%}
+      <fieldset class="option">
+        <legend class="option__label"><span>{{ option.name }}: <span class="option__value" data-option-value="{{ oindex }}">{{ option.selected_value }}</span></span>
+          {%- if size_names contains oname and size_chart != blank -%}<a href="{{ size_chart }}" target="_blank">{{ 'products.product.size_chart' | t }}</a>{%- endif -%}</legend>
+        <div class="{% if color_names contains oname %}colors{% else %}sizes{% endif %}">
+          {%- for value in option.values -%}
+            {%- assign input_id = sid | append: '-' | append: oindex | append: '-' | append: forloop.index0 -%}
+            <input class="visually-hidden" type="radio" id="{{ input_id }}" name="{{ sid }}-option-{{ oindex }}" value="{{ value | escape }}" data-option-index="{{ oindex }}"{% if option.selected_value == value %} checked{% endif %}>
+            {%- if color_names contains oname -%}
+              {%- liquid
+                assign swatch_bg = value | handle | prepend: 'var(--c-' | append: ', var(--sand))'
+                if value.swatch.color
+                  assign swatch_bg = value.swatch.color
+                endif
+              -%}
+              <label for="{{ input_id }}" class="color-dot" style="background: {{ swatch_bg }}" title="{{ value | escape }}"><span class="visually-hidden">{{ value }}</span></label>
+            {%- else -%}
+              {%- liquid
+                assign cls = ''
+                if size_names contains oname
+                  for v in product.variants
+                    if v.options[oindex] == value and v.options contains current.options[0]
+                      if v.available == false
+                        assign cls = ' out'
+                      elsif v.inventory_management == 'shopify' and v.inventory_quantity <= low_stock
+                        assign cls = ' low'
+                      endif
+                    endif
+                  endfor
+                endif
+              -%}
+              <label for="{{ input_id }}" class="sz{{ cls }}">{{ value }}</label>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+        {%- if size_names contains oname -%}<div class="legend"><span><i></i>{{ 'products.product.low_stock' | t }}</span><span><s>XX</s>{{ 'products.product.sold_out_notify' | t }}</span></div>{%- endif -%}
+      </fieldset>
+    {%- endfor -%}
+  </div>
+{%- endunless -%}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d5"/><stop offset="1" stop-color="#d5cec1"/></linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="1000" height="1250" fill="url(#bg)"/><ellipse cx="500" cy="900" rx="330" ry="34" fill="url(#shadow)"/>
+  <path d="M250 700 C 240 420, 380 330, 500 330 C 620 330, 760 420, 750 700 Z" fill="#E6D5B8"/><path d="M250 700 C 240 420, 380 330, 500 330 C 620 330, 760 420, 750 700 Z" fill="url(#side)"/>
+  <path d="M500 330 L 500 700 M500 330 C 420 380, 370 520, 370 700 M500 330 C 580 380, 630 520, 630 700" fill="none" stroke="#c8b79a" stroke-width="2.5" opacity=".7"/>
+  <circle cx="500" cy="334" r="16" fill="#c8b79a"/>
+  <path d="M410 700 Q 410 600 500 600 Q 590 600 590 700 Z" fill="#d9d2c5"/>
+       <rect x="400" y="660" width="200" height="24" rx="6" fill="#aa997c"/><rect x="560" y="654" width="34" height="36" rx="4" fill="#C9B08A"/>
+  <g opacity=".95"><g transform="translate(500 570) scale(1)"><text x="0" y="0" text-anchor="middle" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="22" letter-spacing="8" fill="#141414">EVERYWHERE</text></g></g></svg>

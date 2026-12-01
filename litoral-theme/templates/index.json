@@ -1,0 +1,373 @@
+{
+  "sections": {
+    "hero": {
+      "type": "hero-slideshow",
+      "blocks": {
+        "s1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Coleção Verão 26",
+            "heading": "Sal na pele",
+            "script": "everywhere",
+            "text": "Algodão leve, estampas que contam onde você queria estar. Feito pra areia, bom pra cidade.",
+            "button": "Comprar a coleção",
+            "link": "/collections/all",
+            "position": "70% center",
+            "text_color": "#F7F3EC"
+          }
+        },
+        "s2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Já disponível",
+            "heading": "Drop Prancha",
+            "script": "",
+            "text": "A Camiseta Wordmark com a prancha nas costas. Edição limitada.",
+            "button": "Comprar o drop",
+            "link": "/collections/all",
+            "position": "70% center",
+            "text_color": "#F7F3EC"
+          }
+        },
+        "s3": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "Nova linha",
+            "heading": "Restinga",
+            "script": "",
+            "text": "Verde de mata, areia e céu. A linha que nasceu entre os coqueiros.",
+            "button": "Conhecer a linha",
+            "link": "/collections/all",
+            "position": "center",
+            "text_color": "#F7F3EC"
+          }
+        }
+      },
+      "block_order": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "settings": {
+        "label": "Destaques",
+        "height": 84,
+        "autoplay_speed": 6
+      }
+    },
+    "benefits": {
+      "type": "benefits",
+      "blocks": {
+        "b1": {
+          "type": "benefit",
+          "settings": {
+            "icon": "truck",
+            "title": "Frete grátis",
+            "text": "acima de R$ 299"
+          }
+        },
+        "b2": {
+          "type": "benefit",
+          "settings": {
+            "icon": "swap",
+            "title": "1ª troca grátis",
+            "text": "em até 30 dias"
+          }
+        },
+        "b3": {
+          "type": "benefit",
+          "settings": {
+            "icon": "pix",
+            "title": "5% off no Pix",
+            "text": "desconto automático"
+          }
+        },
+        "b4": {
+          "type": "benefit",
+          "settings": {
+            "icon": "card",
+            "title": "3x sem juros",
+            "text": "em todos os cartões"
+          }
+        }
+      },
+      "block_order": [
+        "b1",
+        "b2",
+        "b3",
+        "b4"
+      ]
+    },
+    "launches": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Verão 26 · recém-chegados",
+        "heading": "Últimos\nlançamentos.",
+        "layout": "rail",
+        "limit": 14,
+        "columns": 4,
+        "tone": "",
+        "link_label": "Ver tudo"
+      }
+    },
+    "line": {
+      "type": "featured-line",
+      "settings": {
+        "show_stamp": true,
+        "reverse": false,
+        "eyebrow": "Linha · 3 peças",
+        "heading": "Coordenadas.",
+        "text": "<p>23°33'S 46°38'W. O ponto no mapa de onde a Litoral saiu — e pra onde todo mundo quer voltar. Estampa em silk à base d'água, algodão penteado 30.1.</p>",
+        "price_text": "A partir de R$ 119,90",
+        "button": "Comprar Coordenadas",
+        "link": "/collections/all",
+        "bg": "#1E4D5C",
+        "fg": "#F7F3EC",
+        "accent": "#8EC3DB"
+      }
+    },
+    "marquee": {
+      "type": "marquee",
+      "blocks": {
+        "p1": {
+          "type": "phrase",
+          "settings": {
+            "text": "Sal na pele",
+            "style": "caps"
+          }
+        },
+        "p2": {
+          "type": "phrase",
+          "settings": {
+            "text": "Pé na areia",
+            "style": "caps"
+          }
+        },
+        "p3": {
+          "type": "phrase",
+          "settings": {
+            "text": "Litoral",
+            "style": "script"
+          }
+        },
+        "p4": {
+          "type": "phrase",
+          "settings": {
+            "text": "Everywhere",
+            "style": "caps"
+          }
+        },
+        "p5": {
+          "type": "phrase",
+          "settings": {
+            "text": "Maré alta, preço baixo",
+            "style": "caps"
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5"
+      ],
+      "settings": {
+        "bg": "#141414",
+        "fg": "#F7F3EC",
+        "show_wave": true,
+        "speed": 38
+      }
+    },
+    "kit": {
+      "type": "kit-promo",
+      "blocks": {
+        "t1": {
+          "type": "tier",
+          "settings": {
+            "label": "1 ou 2 peças",
+            "tag": "",
+            "price": "a partir de R$ 99,90",
+            "note": "preço normal",
+            "highlight": false
+          }
+        },
+        "t2": {
+          "type": "tier",
+          "settings": {
+            "label": "3 peças ou mais",
+            "tag": "até −R$ 60",
+            "price": "R$ 99,90",
+            "note": "cada camiseta",
+            "highlight": true
+          }
+        }
+      },
+      "block_order": [
+        "t1",
+        "t2"
+      ],
+      "settings": {
+        "eyebrow": "Kit Litoral · como funciona",
+        "heading": "Monte seu\nkit de praia.",
+        "col_1": "Você leva",
+        "col_2": "Desconto",
+        "col_3": "Cada peça",
+        "button": "Ver as camisetas",
+        "link": "/collections/all",
+        "note": "O desconto aparece sozinho na sacola e no checkout. Vale para camisetas, oversized e regatas.",
+        "limit": 12,
+        "pick_title": "Escolha as peças",
+        "pick_text": "<p>Leve <strong>3 peças</strong> de qualquer linha e economize até <strong>R$ 60</strong> no pedido.</p>",
+        "bg": "#E6D5B8"
+      }
+    },
+    "story": {
+      "type": "story-steps",
+      "blocks": {
+        "st1": {
+          "type": "step",
+          "settings": {
+            "title": "Tecido",
+            "text": "Algodão penteado fio 30.1, toque macio e caimento leve pra dias de sol."
+          }
+        },
+        "st2": {
+          "type": "step",
+          "settings": {
+            "title": "Corte e costura",
+            "text": "Modelagem reta ou oversized, costura dupla na barra e gola ribana que não deforma."
+          }
+        },
+        "st3": {
+          "type": "step",
+          "settings": {
+            "title": "Estampa",
+            "text": "Silk à base d'água: toque zero, não racha e resiste a sal, cloro e muitas lavagens."
+          }
+        },
+        "st4": {
+          "type": "step",
+          "settings": {
+            "title": "Embalagem",
+            "text": "Papel seda com a onda, caixa kraft reciclável e um recado escrito à mão."
+          }
+        },
+        "n1": {
+          "type": "stat",
+          "settings": {
+            "value": "23°33'S",
+            "label": "de onde a gente veio"
+          }
+        },
+        "n2": {
+          "type": "stat",
+          "settings": {
+            "value": "100%",
+            "label": "algodão"
+          }
+        },
+        "n3": {
+          "type": "stat",
+          "settings": {
+            "value": "Est. 2026",
+            "label": "litoral everywhere"
+          }
+        }
+      },
+      "block_order": [
+        "st1",
+        "st2",
+        "st3",
+        "st4",
+        "n1",
+        "n2",
+        "n3"
+      ],
+      "settings": {
+        "eyebrow": "Feito com calma",
+        "heading": "Da areia à\nembalagem.",
+        "text": "<p>Cada peça passa por quatro etapas antes de chegar na sua casa — todas feitas no Brasil, com gente que também vive o litoral.</p>",
+        "bg": "#3E5A3A",
+        "fg": "#F7F3EC",
+        "accent": "#E6D5B8"
+      }
+    },
+    "gallery": {
+      "type": "image-grid",
+      "blocks": {
+        "i1": {
+          "type": "image",
+          "settings": {}
+        },
+        "i2": {
+          "type": "image",
+          "settings": {}
+        },
+        "i3": {
+          "type": "image",
+          "settings": {}
+        },
+        "i4": {
+          "type": "image",
+          "settings": {}
+        },
+        "i5": {
+          "type": "image",
+          "settings": {}
+        },
+        "i6": {
+          "type": "image",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "i1",
+        "i2",
+        "i3",
+        "i4",
+        "i5",
+        "i6"
+      ],
+      "settings": {
+        "eyebrow": "@uselitoral",
+        "heading": "#LitoralEverywhere",
+        "link_label": "Seguir no Instagram",
+        "link": "https://instagram.com"
+      }
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Maré Litoral",
+        "heading": "Entre na maré.",
+        "bg": "#1E4D5C",
+        "fg": "#F7F3EC",
+        "accent": "#8EC3DB"
+      }
+    },
+    "beach": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "Bermudas, bonés e acessórios",
+        "heading": "Pronto pra\nareia.",
+        "layout": "rail",
+        "limit": 14,
+        "columns": 4,
+        "tone": "section--sep",
+        "link_label": "Ver tudo"
+      }
+    }
+  },
+  "order": [
+    "hero",
+    "benefits",
+    "launches",
+    "line",
+    "marquee",
+    "kit",
+    "beach",
+    "story",
+    "gallery",
+    "newsletter"
+  ]
+}

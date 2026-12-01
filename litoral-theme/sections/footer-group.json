@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Rodapé",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "m1": { "type": "menu", "settings": { "title": "Comprar", "menu": "main-menu" } },
+        "m2": { "type": "menu", "settings": { "title": "Ajuda", "menu": "footer" } },
+        "t1": { "type": "text", "settings": { "title": "Atendimento", "text": "<p>Seg a sex, 9h às 18h<br>contato@sualoja.com.br</p>" } }
+      },
+      "block_order": ["m1", "m2", "t1"],
+      "settings": { "logo_text": "LITORAL", "logo_subtext": "EVERYWHERE", "show_payments": true, "legal": "CNPJ 00.000.000/0001-00" }
+    }
+  },
+  "order": ["footer"]
+}

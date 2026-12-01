@@ -1,0 +1,76 @@
+{%- assign col = section.settings.collection | default: collections.all -%}
+<section class="section kit-sec" id="kit" style="background: {{ section.settings.bg }}" data-rail-sec>
+  <div class="wrap kit">
+    <div class="kit__info reveal">
+      {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+      <h2 class="display display--md">{{ section.settings.heading | newline_to_br }}</h2>
+      <table class="kit__table">
+        <thead><tr><th>{{ section.settings.col_1 }}</th><th>{{ section.settings.col_2 }}</th><th>{{ section.settings.col_3 }}</th></tr></thead>
+        <tbody>
+          {%- for block in section.blocks -%}
+            <tr class="{% if block.settings.highlight %}is-best{% endif %}" {{ block.shopify_attributes }}>
+              <td>{{ block.settings.label }}</td>
+              <td>{%- if block.settings.tag != blank -%}<span class="tag">{{ block.settings.tag }}</span>{%- else -%}—{%- endif -%}</td>
+              <td><b>{{ block.settings.price }}</b>{%- if block.settings.note != blank -%}<small>{{ block.settings.note }}</small>{%- endif -%}</td>
+            </tr>
+          {%- endfor -%}
+        </tbody>
+      </table>
+      <div class="kit__actions">
+        {%- if section.settings.button != blank -%}<a href="{{ section.settings.link | default: col.url }}" class="btn">{{ section.settings.button }}</a>{%- endif -%}
+        <a href="{{ routes.cart_url }}" class="btn btn--ghost" data-open-cart>{{ 'cart.view' | t }}</a>
+      </div>
+      {%- if section.settings.note != blank -%}<p class="kit__note">{{ section.settings.note }}</p>{%- endif -%}
+    </div>
+    <div class="kit__pick">
+      <div class="kit__pick-head">
+        <div>
+          {%- if section.settings.pick_title != blank -%}<span class="eyebrow">{{ section.settings.pick_title }}</span>{%- endif -%}
+          {%- if section.settings.pick_text != blank -%}<div class="kit__pick-text">{{ section.settings.pick_text }}</div>{%- endif -%}
+        </div>
+        {% render 'rail-controls' %}
+      </div>
+      <div class="rail kit__rail">
+        {%- for product in col.products limit: section.settings.limit -%}{% render 'product-card', product: product %}{%- endfor -%}
+      </div>
+      <div class="rail-progress" aria-hidden="true"><i></i></div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Kit / preço progressivo",
+  "settings": [
+    { "type": "paragraph", "content": "A tabela é só visual. Crie o desconto real em Descontos > Desconto automático (ex.: 'Compre 3 ou mais')." },
+    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "Kit Litoral · como funciona" },
+    { "type": "textarea", "id": "heading", "label": "Título", "default": "Monte seu\nkit de praia." },
+    { "type": "text", "id": "col_1", "label": "Coluna 1", "default": "Você leva" },
+    { "type": "text", "id": "col_2", "label": "Coluna 2", "default": "Desconto" },
+    { "type": "text", "id": "col_3", "label": "Coluna 3", "default": "Cada peça" },
+    { "type": "text", "id": "button", "label": "Botão", "default": "Ver as camisetas" },
+    { "type": "url", "id": "link", "label": "Link do botão" },
+    { "type": "text", "id": "note", "label": "Nota", "default": "O desconto aparece sozinho na sacola e no checkout. Vale para camisetas, oversized e regatas." },
+    { "type": "header", "content": "Carrossel \"Escolha as peças\"" },
+    { "type": "collection", "id": "collection", "label": "Coleção das peças do kit" },
+    { "type": "range", "id": "limit", "label": "Quantidade de produtos", "min": 3, "max": 20, "step": 1, "default": 12 },
+    { "type": "text", "id": "pick_title", "label": "Título", "default": "Escolha as peças" },
+    { "type": "richtext", "id": "pick_text", "label": "Texto", "default": "<p>Leve <strong>3 peças</strong> de qualquer linha e economize até <strong>R$ 60</strong> no pedido.</p>" },
+    { "type": "color", "id": "bg", "label": "Fundo", "default": "#E6D5B8" }
+  ],
+  "blocks": [
+    {
+      "type": "tier",
+      "name": "Faixa de preço",
+      "settings": [
+        { "type": "text", "id": "label", "label": "Quantidade", "default": "3 peças ou mais" },
+        { "type": "text", "id": "tag", "label": "Desconto (selo)", "default": "até −R$ 60" },
+        { "type": "text", "id": "price", "label": "Preço", "default": "R$ 99,90" },
+        { "type": "text", "id": "note", "label": "Nota do preço", "default": "cada camiseta" },
+        { "type": "checkbox", "id": "highlight", "label": "Destacar", "default": false }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Kit / preço progressivo", "blocks": [{ "type": "tier" }] }]
+}
+{% endschema %}

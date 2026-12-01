@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Produto | Litoral Everywhere</title>
+<meta name="description" content="Litoral Everywhere — roupas pra quem leva a praia pra qualquer lugar. Camisetas, regatas e oversized com estampas de onda, palmeira e coordenadas.">
+<meta name="theme-color" content="#1E4D5C">
+<link rel="icon" href="img/monograma-l.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap" data-product>
+  <div class="breadcrumbs"><a href="index.html">Início</a> / <span data-crumb></span></div>
+  <div class="pdp">
+    <div class="pdp__gallery"></div>
+    <div class="pdp__info">
+      <span class="eyebrow" data-type></span>
+      <h1 class="pdp__title"></h1>
+      <div class="pdp__price"></div>
+      <div class="pdp__meta"><span class="installments" data-inst></span><span class="pix" data-pix></span></div>
+      <div class="option"><div class="option__label"><span>Cor: <span data-color-name style="font-weight:400"></span></span></div><div class="colors"></div></div>
+      <div class="option"><div class="option__label"><span>Tamanho: <span data-size-name style="font-weight:400">—</span></span><a href="#medidas">Tabela de medidas</a></div><div class="sizes"></div><div class="legend"><span><i></i>poucas unidades</span><span><s>XX</s>esgotado: avise-me</span></div></div>
+      <div class="buy"><div class="qty"><button data-step="-1" aria-label="Diminuir">−</button><input type="number" value="1" min="1" aria-label="Quantidade"><button data-step="1" aria-label="Aumentar">+</button></div>
+        <button class="btn" data-add disabled>Escolha o tamanho</button></div>
+      <div class="perks">
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h16v13H3zM19 13h6l4 4v4h-10"/><circle cx="9" cy="23" r="2.5"/><circle cx="24" cy="23" r="2.5"/></svg>Frete grátis acima de R$ 299</div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 11h19l-4-4M26 21H7l4 4"/></svg>Primeira troca grátis em até 30 dias</div>
+        <div><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m16 4 12 12-12 12L4 16z"/></svg>Leve 3 ou mais por R$ 99,90 cada</div>
+      </div>
+      <div class="accordion">
+        <details open><summary>Descrição</summary><div class="rte"><p data-desc></p><p>Feito no Brasil. Estampa em silk à base d'água, que não racha e aguenta sal e cloro.</p></div></details>
+        <details><summary>Composição e cuidados</summary><div class="rte">100% algodão fio 30.1 · 160 g/m². Lavar do avesso em água fria, não usar alvejante, secar à sombra.</div></details>
+        <details id="medidas"><summary>Tabela de medidas</summary><div class="rte">P: 50×70 cm · M: 53×72 cm · G: 56×74 cm · GG: 59×76 cm · XGG: 62×78 cm (largura × comprimento)</div></details>
+        <details><summary>Entrega e trocas</summary><div class="rte">Postagem em até 2 dias úteis. Sudeste 3–7 dias, Sul 4–9, Centro-Oeste 5–10, Nordeste 6–14, Norte 8–20 dias úteis.</div></details>
+      </div>
+    </div>
+  </div>
+  </main>
+<div data-related></div>
+<div id="site-footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

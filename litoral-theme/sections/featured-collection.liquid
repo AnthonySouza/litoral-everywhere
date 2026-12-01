@@ -1,0 +1,46 @@
+{%- assign col = section.settings.collection | default: collections.all -%}
+{%- assign is_rail = false -%}{%- if section.settings.layout == 'rail' -%}{%- assign is_rail = true -%}{%- endif -%}
+<section class="section {{ section.settings.tone }}"{% if is_rail %} data-rail-sec{% endif %}>
+  <div class="wrap">
+    <div class="section__head">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}
+        <h2 class="display display--md">{{ section.settings.heading | newline_to_br }}</h2>
+      </div>
+      <div class="section__ctl">
+        {%- if section.settings.link_label != blank -%}<a class="link-arrow" href="{{ col.url | default: routes.all_products_collection_url }}">{{ section.settings.link_label }}</a>{%- endif -%}
+        {%- if is_rail -%}{% render 'rail-controls' %}{%- endif -%}
+      </div>
+    </div>
+    <div class="{% if is_rail %}rail{% else %}grid{% endif %}"{% unless is_rail %} style="--cols: {{ section.settings.columns }}"{% endunless %}>
+      {%- if col != blank and col.products_count > 0 -%}
+        {%- for product in col.products limit: section.settings.limit -%}{% render 'product-card', product: product %}{%- endfor -%}
+      {%- else -%}
+        {%- for i in (1..6) -%}
+          <article class="card"><div class="card__media">{{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}</div>
+            <div class="card__info"><span class="card__title">{{ 'products.product.placeholder' | t }}</span><div class="price">R$ 129,90</div></div></article>
+        {%- endfor -%}
+      {%- endif -%}
+    </div>
+    {%- if is_rail -%}<div class="rail-progress" aria-hidden="true"><i></i></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Produtos (carrossel)",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "Recém-chegados" },
+    { "type": "textarea", "id": "heading", "label": "Título", "default": "Últimos\nlançamentos." },
+    { "type": "collection", "id": "collection", "label": "Coleção" },
+    { "type": "select", "id": "layout", "label": "Layout", "default": "rail", "options": [
+      { "value": "rail", "label": "Carrossel horizontal (estilo Mith)" }, { "value": "grid", "label": "Grade" } ] },
+    { "type": "range", "id": "limit", "label": "Quantidade de produtos", "min": 2, "max": 24, "step": 1, "default": 14 },
+    { "type": "range", "id": "columns", "label": "Colunas (modo grade)", "min": 2, "max": 6, "step": 1, "default": 4 },
+    { "type": "select", "id": "tone", "label": "Fundo", "default": "", "options": [
+      { "value": "", "label": "Off-white" }, { "value": "section--sep", "label": "Off-white com linha no topo" }, { "value": "section--sand", "label": "Areia" }, { "value": "section--sea", "label": "Mar" }, { "value": "section--green", "label": "Verde" } ] },
+    { "type": "text", "id": "link_label", "label": "Texto do link", "default": "Ver tudo" }
+  ],
+  "presets": [{ "name": "Produtos (carrossel)" }]
+}
+{% endschema %}

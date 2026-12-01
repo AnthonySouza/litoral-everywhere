@@ -1,0 +1,59 @@
+{%- comment -%}
+  Visualização rápida. Não fica em nenhum template: o theme.js busca
+  /products/{handle}?section_id=quick-view e coloca o resultado no <dialog class="qv">.
+{%- endcomment -%}
+{%- liquid
+  assign current = product.selected_or_first_available_variant
+  assign front = current.featured_media | default: product.featured_media
+-%}
+<div class="qv__inner" data-product-root data-qv-root data-section="quick-view" data-url="{{ product.url }}">
+  <div class="qv__media">
+    {%- for media in product.media -%}
+      {%- if media.media_type == 'image' -%}
+        {%- liquid
+          assign img_class = ''
+          if front and media.id == front.id
+            assign img_class = 'is-active'
+          elsif front == blank and forloop.first
+            assign img_class = 'is-active'
+          endif
+          assign img_alt = media.alt | default: product.title
+        -%}
+        {{ media | image_url: width: 1100 | image_tag: loading: 'lazy', widths: '600, 900, 1100', sizes: '(min-width: 860px) 600px, 100vw', class: img_class, data-media-id: media.id, alt: img_alt }}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endfor -%}
+    {%- if product.media.size > 1 -%}
+      <button class="ibtn qv__nav qv__nav--prev" type="button" data-qv-step="-1" aria-label="{{ 'products.card.prev' | t }}">{% render 'icon', name: 'prev' %}</button>
+      <button class="ibtn qv__nav qv__nav--next" type="button" data-qv-step="1" aria-label="{{ 'products.card.next' | t }}">{% render 'icon', name: 'next' %}</button>
+      <button class="qv__flip" type="button" data-qv-step="1">{% render 'icon', name: 'flip' %}{{ 'products.card.flip' | t }}</button>
+      <div class="qv__dots" data-qv-dots></div>
+    {%- endif -%}
+  </div>
+  <div class="qv__body">
+    <button class="ibtn qv__close" type="button" data-qv-close aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+    <h2 class="qv__title">{{ product.title }}</h2>
+    <p class="qv__sub">{{ product.type }}{% if product.vendor != shop.name %} · {{ product.vendor }}{% endif %}</p>
+    {% render 'price', product: product, variant: current, size: 'large' %}
+    {% render 'variant-picker', product: product, sid: 'qv' %}
+    {%- form 'product', product, class: 'product-form', data-product-form: '', novalidate: 'novalidate' -%}
+      <input type="hidden" name="id" value="{{ current.id }}" data-variant-id>
+      <input type="hidden" name="quantity" value="1">
+      <button type="submit" name="add" class="btn" data-add-button{% unless current.available %} disabled{% endunless %}>
+        {%- if current.available -%}{{ 'products.product.add_to_cart' | t }}{%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
+      </button>
+      <p class="form-error" data-form-error hidden></p>
+    {%- endform -%}
+    <div class="perks">
+      <div>{% render 'icon', name: 'truck' %}{{ 'products.quick_view.perk_shipping' | t }}</div>
+      <div>{% render 'icon', name: 'swap' %}{{ 'products.quick_view.perk_exchange' | t }}</div>
+    </div>
+    <a class="qv__more" href="{{ product.url }}">{{ 'products.quick_view.details' | t }}</a>
+  </div>
+  <script type="application/json" data-product-json>{{ product | json }}</script>
+</div>
+
+{% schema %}
+{ "name": "Visualização rápida", "settings": [] }
+{% endschema %}

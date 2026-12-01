@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d5"/><stop offset="1" stop-color="#d5cec1"/></linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="1000" height="1250" fill="url(#bg)"/><ellipse cx="500" cy="1000" rx="260" ry="26" fill="url(#shadow)"/><circle cx="500" cy="300" r="78" fill="none" stroke="#9FA3A7" stroke-width="14"/><circle cx="500" cy="300" r="78" fill="none" stroke="#E4E6E8" stroke-width="4" stroke-dasharray="40 30"/><rect x="486" y="372" width="28" height="60" rx="8" fill="none" stroke="#9FA3A7" stroke-width="10"/>
+    <circle cx="500" cy="640" r="200" fill="#B9BDC1"/><circle cx="500" cy="640" r="184" fill="#141414"/><g><g transform="translate(500 640) scale(1)"><text x="0" y="0" text-anchor="middle" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="34" letter-spacing="12" fill="#F7F3EC">LITORAL</text></g><g transform="translate(500 680) scale(1)"><text x="0" y="0" text-anchor="middle" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="18" letter-spacing="8" fill="#F7F3EC">EVERYWHERE</text></g></g></svg>

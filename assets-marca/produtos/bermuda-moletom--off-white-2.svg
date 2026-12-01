@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d5"/><stop offset="1" stop-color="#d5cec1"/></linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="1000" height="1250" fill="url(#bg)"/><ellipse cx="500" cy="960" rx="330" ry="30" fill="url(#shadow)"/>
+  <path d="M262 300 L 738 300 L 762 370 L 808 900 Q 680 920 548 906 L 500 650 L 452 906 Q 320 920 192 900 L 238 370 Z" fill="#F7F3EC"/><path d="M262 300 L 738 300 L 762 370 L 808 900 Q 680 920 548 906 L 500 650 L 452 906 Q 320 920 192 900 L 238 370 Z" fill="url(#side)"/>
+  <rect x="258" y="296" width="484" height="68" rx="6" fill="#d9d5ce"/>
+  <path d="M262 364 L 738 364" stroke="#b1ada6" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>
+  <path d="M500 380 L 500 650" stroke="#c0bcb5" stroke-width="2.5" opacity=".6"/>
+  <path d="M770 380 L 806 880 M230 380 L 194 880" stroke="#1E4D5C" stroke-width="10" opacity=".85"/>
+  <path d="M198 876 Q 320 896 452 884 M548 884 Q 680 896 802 876" fill="none" stroke="#b1ada6" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>
+  <rect x="560" y="420" width="140" height="150" rx="6" fill="#ebe7e0" stroke="#b1ada6" stroke-width="1.6" stroke-dasharray="6 5"/>
+       <rect x="610" y="440" width="40" height="22" rx="2" fill="#141414" opacity=".85"/>
+  <g opacity=".93"><g transform="translate(240 720) scale(0.5)">
+<g fill="none" stroke="#1E4D5C" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 92 C 40 92, 62 80, 84 56 C 108 28, 140 12, 168 20 C 192 27, 198 52, 182 62 C 170 70, 154 62, 160 50"/>
+  <path d="M112 92 C 98 74, 104 48, 130 40 C 146 35, 160 42, 164 50"/>
+  <path d="M112 92 C 140 98, 170 96, 196 88"/>
+</g></g></g></svg>

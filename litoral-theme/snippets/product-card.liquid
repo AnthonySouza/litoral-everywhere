@@ -1,0 +1,148 @@
+{%- comment -%}
+  Card de produto no estilo Mith.
+  Uso: {% render 'product-card', product: product %}
+  - 1ª imagem da variante (ou do produto) = frente; a imagem seguinte = costas (aparece no hover e no botão "Costas").
+  - Selos: tag no produto no formato "selo:Novo", "selo:Mais vendida", "selo:Últimas peças".
+  - Compra rápida: mostra os tamanhos da cor escolhida; esgotado abre a visualização rápida.
+{%- endcomment -%}
+{%- liquid
+  assign badge = ''
+  for tag in product.tags
+    if tag contains 'selo:'
+      assign badge = tag | remove_first: 'selo:'
+    endif
+  endfor
+  if badge == '' and product.compare_at_price > product.price
+    assign badge = 'products.product.on_sale' | t
+  endif
+  if product.available == false
+    assign badge = 'products.product.sold_out' | t
+  endif
+  assign badge_class = ''
+  if badge contains 'ltima'
+    assign badge_class = ' card__tag--green'
+  elsif badge contains 'Novo' or badge contains 'New'
+    assign badge_class = ' card__tag--sea'
+  elsif badge contains 'Kit' or product.available == false
+    assign badge_class = ' card__tag--ink'
+  endif
+
+  assign size_names = settings.size_option_names | downcase | split: ','
+  assign color_names = settings.color_option_names | downcase | split: ','
+  assign size_index = nil
+  assign color_index = nil
+  assign color_option = nil
+  for option in product.options_with_values
+    assign oname = option.name | downcase | strip
+    if size_names contains oname
+      assign size_index = forloop.index0
+    endif
+    if color_names contains oname
+      assign color_index = forloop.index0
+      assign color_option = option
+    endif
+  endfor
+
+  assign current = product.selected_or_first_available_variant
+  assign front = current.featured_media | default: product.featured_media
+  assign back = nil
+  if front
+    assign back = product.media[front.position]
+  endif
+  assign low_stock = settings.low_stock_threshold | default: 3
+-%}
+<article class="card reveal" data-card data-url="{{ product.url }}"{% if color_option %} data-color="{{ color_option.selected_value | escape }}"{% endif %}>
+  <div class="card__media">
+    <a class="card__link" href="{{ current.url | default: product.url }}" aria-label="{{ product.title | escape }}, {{ product.price | money | strip_html }}" data-card-link>
+      {%- if front -%}
+        {{ front | image_url: width: 900 | image_tag: class: 'main', loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 1920px) 24vw, (min-width: 1080px) 32vw, (min-width: 640px) 46vw, 75vw', alt: product.title }}
+        {%- if back and back.media_type == 'image' -%}
+          {{ back | image_url: width: 900 | image_tag: class: 'alt', loading: 'lazy', widths: '360, 540, 720, 900', sizes: '(min-width: 1920px) 24vw, (min-width: 1080px) 32vw, (min-width: 640px) 46vw, 75vw', alt: '' }}
+        {%- endif -%}
+      {%- else -%}
+        {{ 'product-apparel-1' | placeholder_svg_tag: 'placeholder main' }}
+      {%- endif -%}
+    </a>
+    {%- if badge != '' -%}<span class="card__tag{{ badge_class }}">{{ badge }}</span>{%- endif -%}
+    {%- if back -%}
+      <button class="card__flip" type="button" data-flip aria-label="{{ 'products.card.flip' | t }}">{% render 'icon', name: 'flip' %}<span class="s-main">{{ 'products.card.back' | t }}</span><span class="s-alt">{{ 'products.card.front' | t }}</span></button>
+    {%- endif -%}
+    <div class="card__pg" role="group" aria-label="{{ 'products.card.photos' | t }}">
+      {%- if back -%}
+        <button type="button" data-flip aria-label="{{ 'products.card.prev' | t }}">{% render 'icon', name: 'prev' %}</button>
+        <span class="n"><span class="s-main">1/2</span><span class="s-alt">2/2</span></span>
+        <button type="button" data-flip aria-label="{{ 'products.card.next' | t }}">{% render 'icon', name: 'next' %}</button><i class="sep"></i>
+      {%- endif -%}
+      <button type="button" data-qv="{{ product.url }}" aria-label="{{ 'products.card.quick_view' | t }}">{% render 'icon', name: 'expand' %}</button>
+    </div>
+    <button class="card__plus" type="button" data-plus aria-label="{{ 'products.card.quick_add' | t }}">{% render 'icon', name: 'plus' %}</button>
+    <div class="qa">
+      <button class="qa__qv" type="button" data-qv="{{ product.url }}">{% render 'icon', name: 'eye' %}{{ 'products.card.quick_view' | t }}</button>
+      {%- if settings.card_quick_add and product.available -%}
+        {%- if size_index != nil -%}
+          {%- if color_option -%}{%- assign color_values = color_option.values -%}{%- else -%}{%- assign color_values = 'x' | split: ',' -%}{%- endif -%}
+          {%- for cval in color_values -%}
+            <div class="qa__sizes"{% if color_option %} data-for-color="{{ cval | escape }}"{% if cval != color_option.selected_value %} hidden{% endif %}{% endif %}>
+              {%- for v in product.variants -%}
+                {%- if color_option == nil or v.options[color_index] == cval -%}
+                  {%- liquid
+                    assign cls = ''
+                    if v.available == false
+                      assign cls = ' out'
+                    elsif v.inventory_management == 'shopify' and v.inventory_quantity <= low_stock
+                      assign cls = ' low'
+                    endif
+                  -%}
+                  {%- if v.available -%}
+                    <button class="sz{{ cls }}" type="button" data-quick-add="{{ v.id }}" aria-label="{{ 'products.product.add_size' | t: size: v.options[size_index] }}">{{ v.options[size_index] }}</button>
+                  {%- else -%}
+                    <button class="sz out" type="button" data-qv="{{ product.url }}" aria-label="{{ v.options[size_index] }} — {{ 'products.product.sold_out' | t }}">{{ v.options[size_index] }}</button>
+                  {%- endif -%}
+                {%- endif -%}
+              {%- endfor -%}
+            </div>
+          {%- endfor -%}
+        {%- elsif product.has_only_default_variant -%}
+          <div class="qa__sizes"><button class="sz" type="button" data-quick-add="{{ current.id }}">{{ 'products.product.add_to_cart' | t }}</button></div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="card__info">
+    <a href="{{ product.url }}" class="card__title" data-card-link>{{ product.title }}</a>
+    {%- if color_option -%}
+      <span class="card__color" data-color-name>{{ color_option.selected_value }}</span>
+      {%- if color_option.values.size > 1 -%}
+        <div class="card__swatches">
+          {%- for value in color_option.values limit: 8 -%}
+            {%- liquid
+              assign swatch_bg = value | handle | prepend: 'var(--c-' | append: ', var(--sand))'
+              if value.swatch.color
+                assign swatch_bg = value.swatch.color
+              endif
+              assign vfront = nil
+              assign vurl = product.url
+              for v in product.variants
+                if v.options[color_index] == value
+                  assign vfront = v.featured_media
+                  assign vurl = v.url
+                  break
+                endif
+              endfor
+              assign vback = nil
+              if vfront
+                assign vback = product.media[vfront.position]
+              endif
+            -%}
+            <button type="button" class="{% if value == color_option.selected_value %}is-active{% endif %}" style="background: {{ swatch_bg }}"
+              data-swatch="{{ value | escape }}" data-url="{{ vurl }}"
+              {% if vfront %}data-img1="{{ vfront | image_url: width: 900 }}"{% endif %}
+              {% if vback %}data-img2="{{ vback | image_url: width: 900 }}"{% endif %}
+              aria-label="{{ value | escape }}" title="{{ value | escape }}"></button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+    {% render 'price', product: product %}
+  </div>
+</article>

@@ -1,0 +1,10 @@
+{%- comment -%} Logo em texto (LITORAL + ondas + EVERYWHERE) ou imagem enviada. {%- endcomment -%}
+<a href="{{ routes.root_url }}" class="logo" aria-label="{{ shop.name }}">
+  {%- if image != blank -%}
+    {{ image | image_url: width: 600 | image_tag: class: 'logo__img', style: 'width:' | append: width | append: 'px', alt: shop.name }}
+  {%- else -%}
+    <span class="logo__word">{{ text | default: 'LITORAL' }}</span>
+    <span class="logo__waves">{% render 'icon', name: 'waves' %}</span>
+    {%- if subtext != blank -%}<span class="logo__sub">{{ subtext }}</span>{%- endif -%}
+  {%- endif -%}
+</a>

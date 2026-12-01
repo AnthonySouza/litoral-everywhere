@@ -1,0 +1,22 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "eyebrow": { "type": "eyebrow", "settings": { "show_vendor": false } },
+        "title": { "type": "title", "settings": {} },
+        "price": { "type": "price", "settings": {} },
+        "picker": { "type": "variant_picker", "settings": {} },
+        "buy": { "type": "buy_buttons", "settings": { "show_dynamic_checkout": false } },
+        "perks": { "type": "perks", "settings": {} },
+        "desc": { "type": "description", "settings": {} },
+        "care": { "type": "collapsible", "settings": { "heading": "Composição e cuidados", "content": "<p>100% algodão fio 30.1 · 160 g/m². Lavar do avesso em água fria, não usar alvejante, secar à sombra.</p>" } },
+        "sizes": { "type": "collapsible", "settings": { "heading": "Tabela de medidas", "content": "<p>P: 50×70 cm · M: 53×72 cm · G: 56×74 cm · GG: 59×76 cm · XGG: 62×78 cm (largura × comprimento)</p>" } },
+        "ship": { "type": "collapsible", "settings": { "heading": "Entrega e trocas", "content": "<p>Postagem em até 2 dias úteis. Primeira troca grátis em até 30 dias.</p>" } }
+      },
+      "block_order": ["eyebrow", "title", "price", "picker", "buy", "perks", "desc", "care", "sizes", "ship"]
+    },
+    "recommendations": { "type": "product-recommendations", "settings": { "heading": "Combina com", "limit": 4 } }
+  },
+  "order": ["main", "recommendations"]
+}

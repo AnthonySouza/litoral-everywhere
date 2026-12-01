@@ -1,0 +1,187 @@
+{%- liquid
+  assign menu = section.settings.menu
+-%}
+<header class="header{% if section.settings.sticky %} header--sticky{% endif %}">
+  <div class="wrap header__inner">
+    <div class="header__left">
+      <button class="icon-btn menu-toggle" type="button" aria-label="{{ 'general.menu' | t }}" aria-expanded="false" aria-controls="SiteNav">
+        <span class="menu-toggle__open">{% render 'icon', name: 'menu' %}</span><span class="menu-toggle__close">{% render 'icon', name: 'close' %}</span>
+      </button>
+      <nav class="nav" id="SiteNav" aria-label="{{ 'general.menu' | t }}">
+        {%- for link in menu.links -%}
+          <div class="nav__item">
+            <a class="nav__link{% if link.active %} is-active{% endif %}" href="{{ link.url }}">{{ link.title }}</a>
+            {%- if link.links.size > 0 -%}
+              <div class="mega"><div class="mega__inner">
+                {%- liquid
+                  assign has_grand = false
+                  for child in link.links
+                    if child.links.size > 0
+                      assign has_grand = true
+                    endif
+                  endfor
+                -%}
+                {%- if has_grand -%}
+                  {%- for child in link.links -%}
+                    <div><h4><a href="{{ child.url }}">{{ child.title }}</a></h4><ul>
+                      {%- for grand in child.links -%}<li><a href="{{ grand.url }}">{{ grand.title }}{% if grand.type == 'collection_link' %} <span>{{ grand.object.products_count }}</span>{% endif %}</a></li>{%- endfor -%}
+                    </ul></div>
+                  {%- endfor -%}
+                {%- else -%}
+                  <div><h4>{{ link.title }}</h4><ul>
+                    {%- for child in link.links -%}<li><a href="{{ child.url }}">{{ child.title }}{% if child.type == 'collection_link' %} <span>{{ child.object.products_count }}</span>{% endif %}</a></li>{%- endfor -%}
+                  </ul></div>
+                  <div></div>
+                {%- endif -%}
+                {%- if forloop.first and section.blocks.size > 0 -%}
+                  <div class="mega__tiles">
+                    {%- for block in section.blocks limit: 2 -%}
+                      {%- assign col = block.settings.collection -%}
+                      <a class="tile" href="{{ col.url | default: block.settings.link | default: routes.all_products_collection_url }}" {{ block.shopify_attributes }}>
+                        {%- if block.settings.image != blank -%}
+                          {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '' }}
+                        {%- elsif col.featured_image -%}
+                          {{ col.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', alt: '' }}
+                        {%- else -%}
+                          {%- assign fallback = 'banner-por-do-sol-mobile.jpg' -%}{%- if forloop.index == 2 -%}{%- assign fallback = 'banner-restinga-mobile.jpg' -%}{%- endif -%}
+                          <img src="{{ fallback | asset_url }}" alt="" loading="lazy" width="750" height="1000">
+                        {%- endif -%}
+                        <span class="tile__label">{{ block.settings.title | default: col.title }}<small>{{ block.settings.subtitle }}</small></span>
+                      </a>
+                    {%- endfor -%}
+                  </div>
+                {%- endif -%}
+              </div></div>
+            {%- endif -%}
+          </div>
+        {%- endfor -%}
+      </nav>
+    </div>
+
+    {% render 'logo', image: section.settings.logo, width: section.settings.logo_width, text: section.settings.logo_text, subtext: section.settings.logo_subtext %}
+
+    <div class="header__icons">
+      <a class="icon-btn" href="{{ routes.search_url }}" data-open-search aria-label="{{ 'general.search' | t }}">{% render 'icon', name: 'search' %}</a>
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="icon-btn hide-mobile" href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" aria-label="{{ 'customer.account.title' | t }}">{% render 'icon', name: 'user' %}</a>
+      {%- endif -%}
+      <a class="icon-btn" href="{{ routes.cart_url }}" data-open-cart aria-label="{{ 'cart.title' | t }}">
+        {% render 'icon', name: 'bag' %}<span class="cart-count" data-cart-count{% if cart.item_count == 0 %} hidden{% endif %}>{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="search-ov" role="dialog" aria-modal="true" aria-label="{{ 'general.search' | t }}" data-search-ov data-url="{{ routes.predictive_search_url }}">
+  <form class="search-ov__bar" action="{{ routes.search_url }}" method="get" role="search">
+    <input type="hidden" name="type" value="product">
+    <label class="search-ov__field">{% render 'icon', name: 'search' %}<input type="search" name="q" placeholder="{{ 'general.search_placeholder' | t }}" aria-label="{{ 'general.search' | t }}" autocomplete="off" data-search-input></label>
+    <button class="ibtn" type="button" data-close-search aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </form>
+  <div data-search-results>
+    <div class="search-ov__body">
+      <aside class="search-ov__side">
+        {%- if section.settings.popular_terms != blank -%}
+          <h4>{{ 'general.search_popular' | t }}</h4>
+          <div class="search-ov__chips">
+            {%- assign terms = section.settings.popular_terms | split: ',' -%}
+            {%- for term in terms -%}<button class="chip" type="button" data-search-term="{{ term | strip | escape }}">{{ term | strip }}</button>{%- endfor -%}
+          </div>
+        {%- endif -%}
+        {%- if section.settings.search_menu.links.size > 0 -%}
+          <h4>{{ 'general.search_categories' | t }}</h4>
+          <ul>{%- for link in section.settings.search_menu.links -%}<li><a href="{{ link.url }}">{{ link.title }}{% if link.type == 'collection_link' %} <span class="muted">{{ link.object.products_count }}</span>{% endif %}</a></li>{%- endfor -%}</ul>
+        {%- endif -%}
+      </aside>
+      <div class="search-ov__results">
+        {%- assign featured = section.settings.search_collection | default: collections.all -%}
+        <div class="search-ov__head">{{ 'general.search_trending' | t }}</div>
+        <div class="grid">{%- for product in featured.products limit: 10 -%}{% render 'product-card', product: product %}{%- endfor -%}</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="mnav" aria-hidden="true" aria-label="{{ 'general.menu' | t }}">
+  <div class="mnav__head">
+    {% render 'logo', image: section.settings.logo, width: section.settings.logo_width, text: section.settings.logo_text, subtext: section.settings.logo_subtext %}
+    <button class="ibtn" type="button" data-close-mnav aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button>
+  </div>
+  <nav class="mnav__body">
+    {%- for link in section.settings.menu.links -%}
+      {%- if link.links.size > 0 -%}
+        <details class="mnav__group"{% if forloop.first %} open{% endif %}>
+          <summary>{{ link.title }}</summary>
+          <ul>
+            <li><a href="{{ link.url }}">{{ 'general.see_all' | t }}</a></li>
+            {%- for child in link.links -%}
+              <li><a href="{{ child.url }}">{{ child.title }}{% if child.type == 'collection_link' %} <span>{{ child.object.products_count }}</span>{% endif %}</a></li>
+              {%- for grand in child.links -%}<li><a href="{{ grand.url }}">— {{ grand.title }}</a></li>{%- endfor -%}
+            {%- endfor -%}
+          </ul>
+        </details>
+      {%- else -%}
+        <a class="mnav__link" href="{{ link.url }}">{{ link.title }}</a>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if section.blocks.size > 0 -%}
+      <div class="mnav__tiles">
+        {%- for block in section.blocks limit: 2 -%}
+          {%- assign col = block.settings.collection -%}
+          <a class="tile" href="{{ col.url | default: block.settings.link | default: routes.all_products_collection_url }}">
+            {%- if block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 500 | image_tag: loading: 'lazy', alt: '' }}
+            {%- elsif col.featured_image -%}
+              {{ col.featured_image | image_url: width: 500 | image_tag: loading: 'lazy', alt: '' }}
+            {%- else -%}
+              {%- assign fallback = 'banner-por-do-sol-mobile.jpg' -%}{%- if forloop.index == 2 -%}{%- assign fallback = 'banner-restinga-mobile.jpg' -%}{%- endif -%}
+              <img src="{{ fallback | asset_url }}" alt="" loading="lazy" width="750" height="1000">
+            {%- endif -%}
+            <span class="tile__label">{{ block.settings.title | default: col.title }}<small>{{ block.settings.subtitle }}</small></span>
+          </a>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </nav>
+  <div class="mnav__foot">
+    <a href="{{ routes.search_url }}" data-open-search>{% render 'icon', name: 'search' %}{{ 'general.search' | t }}</a>
+    {%- if shop.customer_accounts_enabled -%}
+      <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}">{% render 'icon', name: 'user' %}{{ 'customer.account.title' | t }}</a>
+    {%- else -%}<span></span>{%- endif -%}
+    <a href="{{ routes.cart_url }}" data-open-cart>{% render 'icon', name: 'bag' %}{{ 'cart.title' | t }}</a>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cabeçalho",
+  "class": "section-header",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Itens com subitens viram mega-menu." },
+    { "type": "checkbox", "id": "sticky", "label": "Fixar no topo ao rolar", "default": true },
+    { "type": "header", "content": "Logo" },
+    { "type": "image_picker", "id": "logo", "label": "Imagem do logo", "info": "Deixe vazio para usar o logo em texto." },
+    { "type": "range", "id": "logo_width", "label": "Largura do logo (imagem)", "min": 60, "max": 300, "step": 10, "unit": "px", "default": 140 },
+    { "type": "text", "id": "logo_text", "label": "Logo em texto", "default": "LITORAL" },
+    { "type": "text", "id": "logo_subtext", "label": "Subtítulo do logo", "default": "EVERYWHERE" },
+    { "type": "header", "content": "Busca" },
+    { "type": "text", "id": "popular_terms", "label": "Termos mais buscados", "default": "Camiseta, Oversized, Regata, Bermuda, Boné, Chaveiro, Onda, Coordenadas", "info": "Separe por vírgulas." },
+    { "type": "link_list", "id": "search_menu", "label": "Menu de categorias na busca", "default": "main-menu" },
+    { "type": "collection", "id": "search_collection", "label": "Produtos em alta (busca vazia)" }
+  ],
+  "blocks": [
+    {
+      "type": "tile",
+      "name": "Destaque do mega-menu",
+      "limit": 2,
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Coleção" },
+        { "type": "image_picker", "id": "image", "label": "Imagem" },
+        { "type": "text", "id": "title", "label": "Título" },
+        { "type": "text", "id": "subtitle", "label": "Subtítulo", "default": "A partir de R$ 119,90" },
+        { "type": "url", "id": "link", "label": "Link (se não usar coleção)" }
+      ]
+    }
+  ]
+}
+{% endschema %}

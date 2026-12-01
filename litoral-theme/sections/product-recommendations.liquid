@@ -1,0 +1,25 @@
+<section class="section" data-recommendations data-rail-sec data-url="{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit={{ section.settings.limit }}">
+  {%- if recommendations.performed and recommendations.products_count > 0 -%}
+    <div class="wrap">
+      <div class="section__head">
+        <div><span class="eyebrow">{{ section.settings.eyebrow }}</span><h2 class="display display--md">{{ section.settings.heading | newline_to_br }}</h2></div>
+        <div class="section__ctl">{% render 'rail-controls' %}</div>
+      </div>
+      <div class="rail">
+        {%- for rec in recommendations.products -%}{% render 'product-card', product: rec %}{%- endfor -%}
+      </div>
+      <div class="rail-progress" aria-hidden="true"><i></i></div>
+    </div>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Recomendações",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "Você também vai curtir" },
+    { "type": "textarea", "id": "heading", "label": "Título", "default": "Combina\ncom." },
+    { "type": "range", "id": "limit", "label": "Produtos", "min": 2, "max": 10, "step": 1, "default": 10 }
+  ]
+}
+{% endschema %}

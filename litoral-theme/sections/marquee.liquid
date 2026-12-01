@@ -1,0 +1,35 @@
+<div class="marquee" style="background: {{ section.settings.bg }}; color: {{ section.settings.fg }}; --speed: {{ section.settings.speed }}s" aria-hidden="true">
+  <div class="marquee__track">
+    {%- for i in (1..2) -%}
+      <div class="marquee__item">
+        {%- for block in section.blocks -%}
+          {%- if block.settings.style == 'script' -%}<span class="script">{{ block.settings.text }}</span>{%- else -%}<span>{{ block.settings.text }}</span>{%- endif -%}
+          {%- if section.settings.show_wave -%}{% render 'icon', name: 'wave' %}{%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Letreiro",
+  "settings": [
+    { "type": "color", "id": "bg", "label": "Fundo", "default": "#141414" },
+    { "type": "color", "id": "fg", "label": "Texto", "default": "#F7F3EC" },
+    { "type": "checkbox", "id": "show_wave", "label": "Separar com onda", "default": true },
+    { "type": "range", "id": "speed", "label": "Duração da volta", "min": 10, "max": 80, "step": 2, "unit": "s", "default": 38 }
+  ],
+  "blocks": [
+    {
+      "type": "phrase",
+      "name": "Frase",
+      "settings": [
+        { "type": "text", "id": "text", "label": "Texto", "default": "Sal na pele" },
+        { "type": "select", "id": "style", "label": "Estilo", "default": "caps", "options": [ { "value": "caps", "label": "Caixa alta" }, { "value": "script", "label": "Manuscrito" } ] }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Letreiro", "blocks": [{ "type": "phrase" }] }]
+}
+{% endschema %}

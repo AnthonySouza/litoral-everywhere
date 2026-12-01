@@ -1,0 +1,169 @@
+{
+  "accessibility": {
+    "skip_to_content": "Pular para o conteúdo"
+  },
+  "general": {
+    "close": "Fechar",
+    "home": "Início",
+    "menu": "Menu",
+    "page": "Página {{ page }}",
+    "pagination": "Paginação",
+    "payment_methods": "Formas de pagamento",
+    "search": "Buscar",
+    "search_placeholder": "O que você procura hoje?",
+    "search_results": {
+      "one": "{{ count }} peça para “{{ terms }}”",
+      "other": "{{ count }} peças para “{{ terms }}”"
+    },
+    "secure_checkout": "Pagamento protegido pelo checkout Shopify",
+    "tagged": "Marcado com {{ tags }}",
+    "previous": "Anteriores",
+    "next": "Próximos",
+    "search_suggestions": "Sugestões",
+    "search_in_collections": "Nas coleções",
+    "search_see_all": "Ver todas as peças para “{{ terms }}”",
+    "search_empty": "Nada encontrado para “{{ terms }}”. Tente “camiseta”, “boné” ou “onda”.",
+    "search_popular": "Mais buscados",
+    "search_categories": "Categorias",
+    "search_trending": "Em alta agora",
+    "rail_hint": "Shift + roda do mouse para navegar",
+    "see_all": "Ver tudo"
+  },
+  "cart": {
+    "checkout": "Finalizar compra",
+    "continue": "Continuar comprando",
+    "empty": "Sua sacola está vazia.",
+    "free_shipping_reached": "Você ganhou frete grátis!",
+    "note": "Observação do pedido",
+    "pix_total": "ou {{ value }} no Pix",
+    "quantity": "Quantidade",
+    "remove": "Remover",
+    "subtotal": "Subtotal",
+    "summary": "Resumo",
+    "taxes_shipping": "Frete e descontos calculados no checkout.",
+    "title": "Sua sacola",
+    "total": "Total",
+    "update": "Atualizar sacola",
+    "view": "Ver minha sacola",
+    "free_shipping_remaining_html": "Faltam <strong>{{ amount }}</strong> para o frete grátis"
+  },
+  "collections": {
+    "clear": "Limpar filtros",
+    "empty": "Nenhum produto encontrado.",
+    "filters": "Filtros",
+    "products_count": {
+      "one": "{{ count }} produto",
+      "other": "{{ count }} produtos"
+    },
+    "shop": "Shop",
+    "sort_by": "Ordenar:",
+    "all_title": "Coleções",
+    "pieces": {
+      "one": "{{ count }} peça",
+      "other": "{{ count }} peças"
+    },
+    "categories": "Categorias",
+    "filter_sort": "Filtrar e ordenar",
+    "my_size": "Meu tamanho",
+    "apply": "Ver peças"
+  },
+  "customer": {
+    "account": {
+      "address1": "Endereço",
+      "address2": "Complemento",
+      "addresses": "Endereços",
+      "city": "Cidade",
+      "country": "País",
+      "date": "Data",
+      "logout": "Sair",
+      "new_address": "Novo endereço",
+      "no_orders": "Você ainda não fez pedidos.",
+      "order": "Pedido",
+      "orders": "Meus pedidos",
+      "phone": "Telefone",
+      "province": "Estado",
+      "save": "Salvar endereço",
+      "shipping": "Endereço de entrega",
+      "status": "Status",
+      "title": "Minha conta"
+    },
+    "activate": {
+      "confirm": "Confirmar senha",
+      "submit": "Ativar conta",
+      "title": "Ativar conta"
+    },
+    "login": {
+      "forgot": "Esqueceu a senha?",
+      "password": "Senha",
+      "recover": "Enviar link",
+      "recover_sent": "Enviamos um e-mail com o link para redefinir sua senha.",
+      "submit": "Entrar",
+      "title": "Entrar"
+    },
+    "register": {
+      "first_name": "Nome",
+      "last_name": "Sobrenome",
+      "submit": "Criar conta",
+      "title": "Criar conta"
+    },
+    "reset": {
+      "submit": "Redefinir senha",
+      "title": "Redefinir senha"
+    }
+  },
+  "products": {
+    "product": {
+      "added": "Adicionado à sacola",
+      "add_size": "Adicionar tamanho {{ size }}",
+      "add_to_cart": "Adicionar à sacola",
+      "choose_option": "Escolha um tamanho",
+      "description": "Descrição",
+      "from": "A partir de",
+      "installments": {
+        "one": "{{ count }}x de {{ value }} sem juros",
+        "other": "{{ count }}x de {{ value }} sem juros"
+      },
+      "on_sale": "Promo",
+      "pix": "{{ value }} no Pix ({{ discount }}% off)",
+      "placeholder": "Nome do produto",
+      "size_chart": "Tabela de medidas",
+      "sold_out": "Esgotado",
+      "unavailable": "Indisponível",
+      "low_stock": "poucas unidades",
+      "sold_out_notify": "esgotado: avise-me"
+    },
+    "card": {
+      "flip": "Virar a peça",
+      "back": "Costas",
+      "front": "Frente",
+      "photos": "Fotos da peça",
+      "prev": "Foto anterior",
+      "next": "Próxima foto",
+      "quick_view": "Visualização rápida",
+      "quick_add": "Compra rápida"
+    },
+    "quick_view": {
+      "perk_shipping": "Frete grátis acima de R$ 299",
+      "perk_exchange": "Não serviu? A 1ª troca é por nossa conta.",
+      "details": "Ver detalhes do produto"
+    }
+  },
+  "templates": {
+    "404": {
+      "subtext": "A maré levou essa página. Que tal voltar pra loja?",
+      "title": "Página não encontrada"
+    },
+    "gift_card": {
+      "code": "Código",
+      "expired": "Este vale-presente expirou.",
+      "title": "Vale-presente"
+    },
+    "password": {
+      "enter": "Entrar",
+      "notify": "Avise-me",
+      "owner": "Sou o dono da loja",
+      "thanks": "Obrigado! Avisaremos quando abrirmos.",
+      "title": "Em breve, na maré certa."
+    }
+  }
+}

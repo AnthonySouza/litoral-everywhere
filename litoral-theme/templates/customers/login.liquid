@@ -1,0 +1,22 @@
+<div class="wrap section account-form">
+  <h1 class="h2">{{ 'customer.login.title' | t }}</h1>
+  {%- form 'customer_login', novalidate: 'novalidate' -%}
+    {{ form.errors | default_errors }}
+    <label for="CustomerEmail">E-mail</label><input type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" required>
+    {%- if form.password_needed -%}
+      <label for="CustomerPassword">{{ 'customer.login.password' | t }}</label><input type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password">
+      <a href="#recover" class="muted small">{{ 'customer.login.forgot' | t }}</a>
+    {%- endif -%}
+    <button class="btn btn--block">{{ 'customer.login.submit' | t }}</button>
+  {%- endform -%}
+  <p><a class="link-arrow" href="{{ routes.account_register_url }}">{{ 'customer.register.title' | t }}</a></p>
+  <div id="recover">
+    <h2 class="eyebrow">{{ 'customer.login.forgot' | t }}</h2>
+    {%- form 'recover_customer_password' -%}
+      {{ form.errors | default_errors }}
+      {%- if form.posted_successfully? -%}<p>{{ 'customer.login.recover_sent' | t }}</p>{%- endif -%}
+      <label for="RecoverEmail">E-mail</label><input type="email" name="email" id="RecoverEmail" autocomplete="email" required>
+      <button class="btn btn--ghost btn--block">{{ 'customer.login.recover' | t }}</button>
+    {%- endform -%}
+  </div>
+</div>

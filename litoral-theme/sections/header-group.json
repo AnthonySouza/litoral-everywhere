@@ -1,0 +1,26 @@
+{
+  "type": "header",
+  "name": "Cabeçalho",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": {
+        "msg1": { "type": "message", "settings": { "text": "Frete grátis acima de R$ 299", "link": "" } },
+        "msg2": { "type": "message", "settings": { "text": "Kit Litoral: 3 peças ou mais por R$ 99,90 cada", "link": "/collections/all" } },
+        "msg3": { "type": "message", "settings": { "text": "5% off no Pix · 3x sem juros", "link": "" } }
+      },
+      "block_order": ["msg1", "msg2", "msg3"],
+      "settings": { "bg": "#1E4D5C", "fg": "#F7F3EC" }
+    },
+    "header": {
+      "type": "header",
+      "blocks": {
+        "tile1": { "type": "tile", "settings": { "title": "Coordenadas", "subtitle": "A partir de R$ 119,90" } },
+        "tile2": { "type": "tile", "settings": { "title": "Restinga", "subtitle": "Nova linha" } }
+      },
+      "block_order": ["tile1", "tile2"],
+      "settings": { "menu": "main-menu", "sticky": true, "logo_text": "LITORAL", "logo_subtext": "EVERYWHERE", "logo_width": 140 }
+    }
+  },
+  "order": ["announcement", "header"]
+}

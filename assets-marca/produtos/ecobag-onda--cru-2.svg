@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1250" width="1000" height="1250">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e2d5"/><stop offset="1" stop-color="#d5cec1"/></linearGradient>
+  <radialGradient id="shadow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000" stop-opacity=".22"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="side" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".2" stop-color="#000" stop-opacity="0"/><stop offset=".8" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".18"/></linearGradient>
+</defs>
+<rect width="1000" height="1250" fill="url(#bg)"/><ellipse cx="500" cy="1070" rx="320" ry="28" fill="url(#shadow)"/>
+  <path d="M350 440 C 340 220, 450 200, 460 440" fill="none" stroke="#c5bba7" stroke-width="26" stroke-linecap="round"/>
+  <path d="M540 440 C 550 200, 660 220, 650 440" fill="none" stroke="#c5bba7" stroke-width="26" stroke-linecap="round"/>
+  <path d="M270 430 L 730 430 L 760 1040 L 240 1040 Z" fill="#EDE3CF"/><path d="M270 430 L 730 430 L 760 1040 L 240 1040 Z" fill="url(#side)"/>
+  <path d="M276 470 L 724 470" stroke="#c0b6a2" stroke-width="1.6" stroke-dasharray="6 5" opacity=".7"/>
+  <rect x="460" y="980" width="80" height="26" rx="2" fill="#141414" opacity=".85"/>
+  <g opacity=".93"><g transform="translate(320 760) scale(0.6)"><g fill="#141414">
+  <text x="300" y="86" text-anchor="middle" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="92" letter-spacing="22">LITORAL</text>
+  <g transform="translate(225 104) scale(0.75)"><g fill="none" stroke="#141414" stroke-width="4.5" stroke-linecap="round"><path d="M4 8 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0"/><path d="M4 19 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0"/><path d="M4 30 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0 q 6 -6 12 0 t 12 0"/></g></g>
+  <text x="300" y="182" text-anchor="middle" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="26" letter-spacing="12">EVERYWHERE</text>
+</g></g></g></svg>

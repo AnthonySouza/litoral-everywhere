@@ -1,0 +1,104 @@
+<!doctype html>
+<html class="no-js" lang="{{ request.locale.iso_code }}">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="{{ settings.color_sea }}">
+  <link rel="canonical" href="{{ canonical_url }}">
+  {%- if settings.favicon != blank -%}
+    <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+  {%- else -%}
+    <link rel="icon" href="{{ 'monograma-l.svg' | asset_url }}">
+  {%- endif -%}
+
+  <title>
+    {{ page_title }}
+    {%- if current_tags %} &ndash; {{ 'general.tagged' | t: tags: current_tags | join: ', ' }}{% endif -%}
+    {%- if current_page != 1 %} &ndash; {{ 'general.page' | t: page: current_page }}{% endif -%}
+    {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  </title>
+  {% if page_description %}<meta name="description" content="{{ page_description | escape }}">{% endif %}
+
+  {% render 'meta-tags' %}
+
+  {%- liquid
+    assign heading_font = settings.type_heading_font
+    assign heading_bold = heading_font | font_modify: 'weight', 'bold'
+    assign body_font = settings.type_body_font
+    assign body_medium = body_font | font_modify: 'weight', '+100'
+    assign body_bold = body_font | font_modify: 'weight', 'bold'
+  -%}
+  <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+  {%- if settings.script_font_enable -%}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Allura&display=swap" rel="stylesheet">
+  {%- endif -%}
+
+  <style>
+    {{ heading_font | font_face: font_display: 'swap' }}
+    {{ heading_bold | font_face: font_display: 'swap' }}
+    {{ body_font | font_face: font_display: 'swap' }}
+    {{ body_medium | font_face: font_display: 'swap' }}
+    {{ body_bold | font_face: font_display: 'swap' }}
+    :root {
+      --off: {{ settings.color_off }};
+      --sand: {{ settings.color_sand }};
+      --drift: {{ settings.color_drift }};
+      --sea: {{ settings.color_sea }};
+      --sky: {{ settings.color_sky }};
+      --green: {{ settings.color_green }};
+      --ink: {{ settings.color_ink }};
+      --muted: {{ settings.color_muted }};
+      --line: {{ settings.color_line }};
+      --font-head: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+      --font-head-weight: {{ heading_bold.weight | default: heading_font.weight }};
+      --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+      --font-script: 'Allura', {{ heading_font.family }}, cursive;
+      --radius: {{ settings.button_radius }}px;
+    }
+  </style>
+
+  {{ 'theme.css' | asset_url | stylesheet_tag }}
+  <script src="{{ 'theme.js' | asset_url }}" defer="defer"></script>
+  <script>
+    document.documentElement.className = document.documentElement.className.replace('no-js', 'js');
+    window.Litoral = {
+      routes: {
+        root: {{ routes.root_url | json }},
+        cart: {{ routes.cart_url | json }},
+        cartAdd: {{ routes.cart_add_url | json }},
+        cartChange: {{ routes.cart_change_url | json }}
+      },
+      moneyFormat: {{ shop.money_format | json }},
+      strings: {
+        added: {{ 'products.product.added' | t | json }},
+        chooseSize: {{ 'products.product.choose_option' | t | json }},
+        soldOut: {{ 'products.product.sold_out' | t | json }},
+        addToCart: {{ 'products.product.add_to_cart' | t | json }},
+        unavailable: {{ 'products.product.unavailable' | t | json }},
+        quickView: {{ 'products.card.quick_view' | t | json }},
+        railHint: {{ 'general.rail_hint' | t | json }}
+      }
+    };
+  </script>
+
+  {{ content_for_header }}
+</head>
+
+<body class="template-{{ template.name | handle }}">
+  <a class="skip-link visually-hidden" href="#MainContent">{{ 'accessibility.skip_to_content' | t }}</a>
+
+  {% sections 'header-group' %}
+
+  <main id="MainContent" role="main" tabindex="-1">
+    {{ content_for_layout }}
+  </main>
+
+  {% sections 'footer-group' %}
+
+  {% section 'cart-drawer' %}
+  <div class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

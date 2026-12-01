@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shop | Litoral Everywhere</title>
+<meta name="description" content="Litoral Everywhere — roupas pra quem leva a praia pra qualquer lugar. Camisetas, regatas e oversized com estampas de onda, palmeira e coordenadas.">
+<meta name="theme-color" content="#1E4D5C">
+<link rel="icon" href="img/monograma-l.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Allura&family=Inter:wght@400;500;600&family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="site-header"></div>
+<main class="wrap" data-collection>
+  <div class="breadcrumbs"><a href="index.html">Início</a> / <a href="colecoes.html">Coleções</a> / <span data-col-crumb></span></div>
+  <div class="col-head">
+    <div><h1 data-col-title>Shop</h1><p>Do PP ao XGG, algodão penteado e estampas que levam a praia pra qualquer lugar. A partir de R$ 24,90.</p></div>
+    <aside class="kitbox"><span class="eyebrow">Kit Litoral · como funciona</span><strong>Leve mais camisetas, pague menos em cada.</strong>
+      <div class="kitbox__tiers"><div>1 ou 2 peças<b>R$ 119+</b>preço normal</div><div class="best">3 ou mais<b>R$ 99,90</b>cada</div></div></aside>
+  </div>
+  <nav class="chips-row" data-chips aria-label="Categorias"></nav>
+  <div class="filterbar">
+    <button class="chip filterbar__btn" type="button" data-open-filters><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:16px;height:16px"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg> Filtrar e ordenar <span data-f-n></span></button>
+    <span class="filterbar__label">Meu tamanho</span><div class="sizes" data-my-size style="flex-wrap:nowrap"></div>
+    <span class="filterbar__count" data-count></span>
+  </div>
+  <div class="grid col-grid"></div>
+  <aside class="panel" aria-label="Filtros">
+    <div class="drawer__head"><h3>Filtrar e ordenar</h3><button class="icon-btn" type="button" data-close-filters aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="panel__body">
+      <fieldset><h4>Ordenar por</h4>
+        <label><input type="radio" name="ordem" value="" checked> Destaques</label>
+        <label><input type="radio" name="ordem" value="asc"> Menor preço</label>
+        <label><input type="radio" name="ordem" value="desc"> Maior preço</label>
+        <label><input type="radio" name="ordem" value="az"> A–Z</label></fieldset>
+      <fieldset><h4>Cor</h4><div data-f-colors></div></fieldset>
+      <fieldset><h4>Linha</h4><div data-f-lines></div></fieldset>
+      <fieldset><h4>Preço</h4>
+        <label><input type="radio" name="preco" value="a"> Até R$ 99,90</label>
+        <label><input type="radio" name="preco" value="b"> R$ 100 a R$ 139,90</label>
+        <label><input type="radio" name="preco" value="c"> A partir de R$ 140</label></fieldset>
+    </div>
+    <div class="panel__foot"><button class="btn btn--ghost" type="button" data-clear-filters>Limpar</button><button class="btn" type="button" data-close-filters>Ver <span data-count></span></button></div>
+  </aside>
+</main>
+<div id="site-footer"></div>
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

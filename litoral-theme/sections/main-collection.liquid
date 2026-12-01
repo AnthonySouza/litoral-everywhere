@@ -1,0 +1,138 @@
+{%- liquid
+  assign size_names = settings.size_option_names | downcase | split: ','
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign active_count = 0
+  for filter in collection.filters
+    assign active_count = active_count | plus: filter.active_values.size
+  endfor
+  assign size_filter = nil
+  for filter in collection.filters
+    assign flabel = filter.label | downcase | strip
+    if size_names contains flabel
+      assign size_filter = filter
+    endif
+  endfor
+-%}
+{%- paginate collection.products by section.settings.per_page -%}
+<div class="wrap" data-collection-root>
+  <nav class="breadcrumbs" aria-label="breadcrumb"><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a> / <a href="{{ routes.collections_url }}">{{ 'collections.all_title' | t }}</a> / {{ collection.title }}</nav>
+
+  <div class="col-head">
+    <div>
+      <h1>{{ collection.title }}<sup>{{ 'collections.pieces' | t: count: collection.products_count }}</sup></h1>
+      {%- if collection.description != blank -%}<div class="col-head__desc">{{ collection.description }}</div>{%- elsif section.settings.fallback_text != blank -%}<p>{{ section.settings.fallback_text }}</p>{%- endif -%}
+    </div>
+    {%- if section.settings.show_kit -%}
+      <aside class="kitbox">
+        <span class="eyebrow">{{ section.settings.kit_eyebrow }}</span>
+        <strong>{{ section.settings.kit_title }}</strong>
+        <div class="kitbox__tiers">
+          <div>{{ section.settings.kit_1_label }}<b>{{ section.settings.kit_1_price }}</b>{{ section.settings.kit_1_note }}</div>
+          <div class="best">{{ section.settings.kit_2_label }}<b>{{ section.settings.kit_2_price }}</b>{{ section.settings.kit_2_note }}</div>
+        </div>
+      </aside>
+    {%- endif -%}
+  </div>
+
+  {%- if section.settings.chips_menu.links.size > 0 -%}
+    <nav class="chips-row" aria-label="{{ 'collections.categories' | t }}">
+      {%- for link in section.settings.chips_menu.links -%}
+        <a class="chip{% if link.current or link.url == collection.url %} is-active{% endif %}" href="{{ link.url }}">{{ link.title }}{% if link.type == 'collection_link' %} <span>{{ link.object.products_count }}</span>{% endif %}</a>
+      {%- endfor -%}
+    </nav>
+  {%- endif -%}
+
+  <form class="facets" data-facets-form action="{{ collection.url }}" method="get">
+    <div class="filterbar">
+      <button class="chip filterbar__btn" type="button" data-open-filters>{% render 'icon', name: 'filter' %}{{ 'collections.filter_sort' | t }}{% if active_count > 0 %} ({{ active_count }}){% endif %}</button>
+      {%- if size_filter -%}
+        <span class="filterbar__label">{{ 'collections.my_size' | t }}</span>
+        <div class="sizes" style="flex-wrap:nowrap">
+          {%- for value in size_filter.values -%}
+            {%- if value.count > 0 or value.active -%}
+              <a class="sz{% if value.active %} is-active{% endif %}" href="{% if value.active %}{{ value.url_to_remove }}{% else %}{{ value.url_to_add }}{% endif %}">{{ value.label }}</a>
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      <span class="filterbar__count">{{ 'collections.pieces' | t: count: collection.products_count }}</span>
+    </div>
+
+    <div class="grid col-grid">
+      {%- for product in collection.products -%}
+        {% render 'product-card', product: product %}
+      {%- else -%}
+        <p class="empty">{{ 'collections.empty' | t }}</p>
+      {%- endfor -%}
+    </div>
+
+    {%- if paginate.pages > 1 -%}
+      <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+        {%- if paginate.previous -%}<a href="{{ paginate.previous.url }}">←</a>{%- endif -%}
+        {%- for part in paginate.parts -%}
+          {%- if part.is_link -%}<a href="{{ part.url }}">{{ part.title }}</a>{%- elsif part.title == paginate.current_page -%}<span class="is-current" aria-current="page">{{ part.title }}</span>{%- else -%}<span>{{ part.title }}</span>{%- endif -%}
+        {%- endfor -%}
+        {%- if paginate.next -%}<a href="{{ paginate.next.url }}">→</a>{%- endif -%}
+      </nav>
+    {%- endif -%}
+
+    <aside class="panel" aria-label="{{ 'collections.filter_sort' | t }}">
+      <div class="drawer__head"><h3>{{ 'collections.filter_sort' | t }}</h3><button class="icon-btn" type="button" data-close-filters aria-label="{{ 'general.close' | t }}">{% render 'icon', name: 'close' %}</button></div>
+      <div class="panel__body">
+        <fieldset>
+          <h4>{{ 'collections.sort_by' | t }}</h4>
+          {%- for option in collection.sort_options -%}
+            <label><input type="radio" name="sort_by" value="{{ option.value }}"{% if option.value == sort_by %} checked{% endif %}> {{ option.name }}</label>
+          {%- endfor -%}
+        </fieldset>
+        {%- for filter in collection.filters -%}
+          <fieldset>
+            <h4>{{ filter.label }}</h4>
+            {%- case filter.type -%}
+              {%- when 'list', 'boolean' -%}
+                {%- for value in filter.values -%}
+                  <label{% if value.count == 0 and value.active == false %} class="is-disabled"{% endif %}>
+                    <input type="checkbox" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                    {%- if value.swatch.color -%}<i class="swatch" style="background: {{ value.swatch.color }}"></i>{%- endif -%}
+                    {{ value.label }}<span>{{ value.count }}</span>
+                  </label>
+                {%- endfor -%}
+              {%- when 'price_range' -%}
+                <div class="price-range">
+                  <input type="number" name="{{ filter.min_value.param_name }}" value="{{ filter.min_value.value | money_without_currency | replace: ',', '.' }}" placeholder="0" min="0" step="0.01" aria-label="Min">
+                  <span>–</span>
+                  <input type="number" name="{{ filter.max_value.param_name }}" value="{{ filter.max_value.value | money_without_currency | replace: ',', '.' }}" placeholder="{{ filter.range_max | money_without_currency | replace: ',', '.' }}" min="0" step="0.01" aria-label="Max">
+                </div>
+            {%- endcase -%}
+          </fieldset>
+        {%- endfor -%}
+      </div>
+      <div class="panel__foot">
+        <a class="btn btn--ghost" href="{{ collection.url }}">{{ 'collections.clear' | t }}</a>
+        <button class="btn" type="submit">{{ 'collections.apply' | t }}</button>
+      </div>
+    </aside>
+  </form>
+</div>
+{%- endpaginate -%}
+
+{% schema %}
+{
+  "name": "Coleção",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "Produtos por página", "min": 8, "max": 48, "step": 4, "default": 24 },
+    { "type": "link_list", "id": "chips_menu", "label": "Menu dos atalhos de categoria", "info": "Ex.: Tudo, Camisetas, Oversized, Regatas, Bermudas, Bonés, Acessórios." },
+    { "type": "text", "id": "fallback_text", "label": "Texto quando a coleção não tem descrição", "default": "Do PP ao XGG, algodão penteado e estampas que levam a praia pra qualquer lugar." },
+    { "type": "header", "content": "Caixa do kit" },
+    { "type": "checkbox", "id": "show_kit", "label": "Mostrar caixa do kit", "default": true },
+    { "type": "text", "id": "kit_eyebrow", "label": "Sobretítulo", "default": "Kit Litoral · como funciona" },
+    { "type": "text", "id": "kit_title", "label": "Título", "default": "Leve mais camisetas, pague menos em cada." },
+    { "type": "text", "id": "kit_1_label", "label": "Faixa 1", "default": "1 ou 2 peças" },
+    { "type": "text", "id": "kit_1_price", "label": "Preço 1", "default": "R$ 119+" },
+    { "type": "text", "id": "kit_1_note", "label": "Nota 1", "default": "preço normal" },
+    { "type": "text", "id": "kit_2_label", "label": "Faixa 2", "default": "3 ou mais" },
+    { "type": "text", "id": "kit_2_price", "label": "Preço 2", "default": "R$ 99,90" },
+    { "type": "text", "id": "kit_2_note", "label": "Nota 2", "default": "cada" }
+  ]
+}
+{% endschema %}

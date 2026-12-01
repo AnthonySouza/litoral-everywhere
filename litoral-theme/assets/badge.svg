@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400"><g>
+  <defs>
+    <path id="bTop" d="M 70 200 A 130 130 0 0 1 330 200"/>
+    <path id="bBot" d="M 52 200 A 148 148 0 0 0 348 200"/>
+  </defs>
+  <circle cx="200" cy="200" r="188" fill="none" stroke="#141414" stroke-width="7"/>
+  <circle cx="200" cy="200" r="118" fill="none" stroke="#141414" stroke-width="3"/>
+  <text font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="50" letter-spacing="14" fill="#141414"><textPath href="#bTop" startOffset="50%" text-anchor="middle">LITORAL</textPath></text>
+  <text font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="30" letter-spacing="9" fill="#141414"><textPath href="#bBot" startOffset="50%" text-anchor="middle">EVERYWHERE</textPath></text>
+  <text x="58" y="210" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#141414">EST.</text>
+  <text x="300" y="210" font-family="TeX Gyre Adventor, Montserrat, DejaVu Sans, sans-serif" font-weight="700" font-size="17" fill="#141414">2026</text>
+  <g transform="translate(118 112) scale(0.62)"><g fill="#141414">
+    <path d="M104 72 C 98 120, 92 170, 74 226 L 90 228 C 104 172, 114 122, 116 72 Z"/>
+    <path d="M110 70 Q 62.94709854025315 30.156478161857997 19.397686722876855 92.02436765464242 Q 57.39035685491139 61.67032625824866 110 70 Z"/><path d="M110 70 Q 84.25056087320132 16.512545785697206 45.65226677800585 38.00584078633069 Q 64.96693258260512 39.49387907926654 110 70 Z"/><path d="M110 70 Q 112.76538047747286 25.85610078231252 93.95321920364371 16.112598770077767 Q 89.58316064653522 32.06775786477303 110 70 Z"/>
+    <path d="M110 70 Q 140.5083302491977 33.85802195429911 145 19.378221735089298 Q 117.9916697508023 20.858021954299108 110 70 Z"/><path d="M110 70 Q 161.20150938442464 49.175012849385126 191.5677008332985 61.96435644333705 Q 148.52296153220368 21.98577923828563 110 70 Z"/><path d="M110 70 Q 159.10011558222746 73.45300105440768 201.64991222444058 124.01832833278455 Q 161.7147878646572 43.56716011165531 110 70 Z"/><path d="M110 70 Q 63.86524267886066 55.69318961532672 34.82459033712733 149.36161146605352 Q 73.4418066919794 82.00458299733215 110 70 Z"/>
+    <circle cx="106" cy="80" r="6"/><circle cx="116" cy="82" r="6"/><circle cx="110" cy="90" r="5.5"/>
+    <path d="M40 230 q 30 -8 60 -2 q 30 -6 70 2 l 0 4 l -130 0 z"/>
+  </g></g>
+  <g transform="translate(196 196) scale(0.48)">
+<g fill="none" stroke="#141414" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M6 92 C 40 92, 62 80, 84 56 C 108 28, 140 12, 168 20 C 192 27, 198 52, 182 62 C 170 70, 154 62, 160 50"/>
+  <path d="M112 92 C 98 74, 104 48, 130 40 C 146 35, 160 42, 164 50"/>
+  <path d="M112 92 C 140 98, 170 96, 196 88"/>
+</g></g>
+  <line x1="110" y1="258" x2="290" y2="258" stroke="#141414" stroke-width="4" stroke-linecap="round"/>
+</g></svg>

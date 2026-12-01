@@ -1,0 +1,38 @@
+<section class="feature{% if section.settings.reverse %} feature--reverse{% endif %}" style="background: {{ section.settings.bg }}; color: {{ section.settings.fg }};">
+  <div class="feature__media">
+    {%- if section.settings.image != blank -%}
+      {{ section.settings.image | image_url: width: 1600 | image_tag: loading: 'lazy', widths: '600, 900, 1200, 1600', sizes: '(min-width: 860px) 55vw, 100vw' }}
+    {%- else -%}
+      <img src="{{ 'camiseta-coordenadas--azul-mar-1.jpg' | asset_url }}" alt="" loading="lazy" width="1000" height="1250">
+    {%- endif -%}
+    {%- if section.settings.show_stamp -%}<img class="feature__stamp" src="{{ 'badge.svg' | asset_url }}" alt="" loading="lazy" width="130" height="130">{%- endif -%}
+  </div>
+  <div class="feature__body reveal">
+    {%- if section.settings.eyebrow != blank -%}<span class="eyebrow" style="color: {{ section.settings.accent }}">{{ section.settings.eyebrow }}</span>{%- endif -%}
+    <h2 class="display">{{ section.settings.heading }}</h2>
+    {{ section.settings.text }}
+    {%- if section.settings.price_text != blank -%}<p class="feature__price">{{ section.settings.price_text }}</p>{%- endif -%}
+    {%- if section.settings.button != blank -%}<div><a href="{{ section.settings.link | default: routes.all_products_collection_url }}" class="btn btn--light">{{ section.settings.button }}</a></div>{%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Destaque de linha",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Imagem" },
+    { "type": "checkbox", "id": "show_stamp", "label": "Mostrar selo circular", "default": true },
+    { "type": "checkbox", "id": "reverse", "label": "Imagem à direita", "default": false },
+    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "Linha · 3 peças" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "Coordenadas." },
+    { "type": "richtext", "id": "text", "label": "Texto", "default": "<p>23°33'S 46°38'W. O ponto no mapa de onde a Litoral saiu — e pra onde todo mundo quer voltar.</p>" },
+    { "type": "text", "id": "price_text", "label": "Texto de preço", "default": "A partir de R$ 119,90" },
+    { "type": "text", "id": "button", "label": "Botão", "default": "Comprar Coordenadas" },
+    { "type": "url", "id": "link", "label": "Link" },
+    { "type": "color", "id": "bg", "label": "Fundo", "default": "#1E4D5C" },
+    { "type": "color", "id": "fg", "label": "Texto", "default": "#F7F3EC" },
+    { "type": "color", "id": "accent", "label": "Destaque", "default": "#8EC3DB" }
+  ],
+  "presets": [{ "name": "Destaque de linha" }]
+}
+{% endschema %}

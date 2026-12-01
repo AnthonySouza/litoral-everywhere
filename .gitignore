@@ -1,0 +1,11 @@
+# dependências das ferramentas (recriadas com npm i)
+node_modules/
+
+# arquivos do sistema / editores
+.directory
+.DS_Store
+Thumbs.db
+*.swp
+
+# configuração local do Claude Code
+.claude/

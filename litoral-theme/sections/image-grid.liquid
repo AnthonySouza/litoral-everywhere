@@ -1,0 +1,40 @@
+<section class="section section--flush">
+  <div class="wrap">
+    <div class="section__head">
+      <div>{%- if section.settings.eyebrow != blank -%}<span class="eyebrow">{{ section.settings.eyebrow }}</span>{%- endif -%}<h2 class="h2">{{ section.settings.heading }}</h2></div>
+      {%- if section.settings.link_label != blank -%}<a class="link-arrow" href="{{ section.settings.link }}" target="_blank" rel="noopener">{{ section.settings.link_label }}</a>{%- endif -%}
+    </div>
+  </div>
+  <div class="insta">
+    {%- assign fallbacks = 'banner-por-do-sol-mobile.jpg,camiseta-badge--areia-2.jpg,banner-surf-mobile.jpg,oversized-sunset--driftwood-2.jpg,banner-restinga-mobile.jpg,camiseta-restinga--verde-restinga-1.jpg' | split: ',' -%}
+    {%- for block in section.blocks -%}
+      <a href="{{ block.settings.link | default: section.settings.link }}" {{ block.shopify_attributes }}>
+        {%- if block.settings.image != blank -%}
+          {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy', alt: block.settings.image.alt }}
+        {%- else -%}
+          {%- assign fb_index = forloop.index0 | modulo: 6 -%}
+          <img src="{{ fallbacks[fb_index] | asset_url }}" alt="" loading="lazy" width="600" height="600">
+        {%- endif -%}
+      </a>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Galeria / Instagram",
+  "max_blocks": 12,
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "Sobretítulo", "default": "@uselitoral" },
+    { "type": "text", "id": "heading", "label": "Título", "default": "#LitoralEverywhere" },
+    { "type": "text", "id": "link_label", "label": "Texto do link", "default": "Seguir no Instagram" },
+    { "type": "url", "id": "link", "label": "Link" }
+  ],
+  "blocks": [
+    { "type": "image", "name": "Imagem", "settings": [
+      { "type": "image_picker", "id": "image", "label": "Imagem" },
+      { "type": "url", "id": "link", "label": "Link" } ] }
+  ],
+  "presets": [{ "name": "Galeria / Instagram", "blocks": [{ "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }] }]
+}
+{% endschema %}
